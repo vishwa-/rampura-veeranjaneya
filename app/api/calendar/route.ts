@@ -35,8 +35,10 @@ export async function GET(request: Request) {
 
   const { data: poojas, error: pErr } = await supa
     .from("poojas")
-    .select("id, slug, name_en, name_kn, desc_en, desc_kn, amount_paise, capacity")
-    .eq("active", true);
+    .select("id, slug, name_en, name_kn, desc_en, desc_kn, amount_paise, capacity, badge_en, badge_kn, sort_order")
+    .eq("active", true)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
 
   if (pErr) {
     console.error("Calendar poojas error:", pErr);

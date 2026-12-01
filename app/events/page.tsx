@@ -36,70 +36,83 @@ export default function EventsPage() {
           <div className="lg:col-span-2">
             <div className="eyebrow mb-2">{t("Upcoming", "ಮುಂಬರುವ")}</div>
 
-            {/* Shravana Shanivara */}
-            <ScrollReveal className="grid grid-cols-12 gap-5 py-8 border-b border-line">
+            {/* Karthika Masa: daily pooja + Deepotsava (Nov 10 – Dec 8, 2026) */}
+            <ScrollReveal className="grid grid-cols-12 gap-5 py-8 border-b border-line" id="karthika" style={{ scrollMarginTop: "7rem" }}>
               <div className="col-span-3 sm:col-span-2">
-                <div className="eyebrow">{t("Aug", "ಆಗಸ್ಟ್")}</div>
+                <div className="eyebrow">{t("Nov", "ನವೆಂಬರ್")}</div>
                 <div className="numeral text-5xl mt-1 leading-none">
-                  15<span className="text-2xl text-muted">–</span>
+                  10<span className="text-2xl text-muted">–</span>
                 </div>
               </div>
               <div className="col-span-9 sm:col-span-10">
-                <h3 className="display text-2xl sm:text-3xl mt-1">{t("Shravana Shanivara", "ಶ್ರಾವಣ ಶನಿವಾರ")}</h3>
-                <p className="mt-1 text-muted">{t("Vishesha pooja & alankara, every Saturday of Shravana", "ಶ್ರಾವಣದ ಪ್ರತಿ ಶನಿವಾರ ವಿಶೇಷ ಪೂಜೆ ಮತ್ತು ಅಲಂಕಾರ")}</p>
+                <h3 className="display text-2xl sm:text-3xl mt-1">
+                  {t("Karthika Masa ", "ಕಾರ್ತಿಕ ಮಾಸ ")}
+                  <span className="ml-2 align-middle inline-block text-[10px] tracking-[0.2em] uppercase bg-accent text-white px-2 py-1" style={{ borderRadius: "var(--radius-pill)" }}>
+                    {t("Now underway", "ಈಗ ನಡೆಯುತ್ತಿದೆ")}
+                  </span>
+                </h3>
+                <p className="mt-1 text-muted">{t("Daily Karthika pooja and the Karthika Deepotsava", "ಪ್ರತಿದಿನ ಕಾರ್ತಿಕ ಪೂಜೆ ಮತ್ತು ಕಾರ್ತಿಕ ದೀಪೋತ್ಸವ")}</p>
                 <div className="rule-faint mt-3 mb-3"></div>
                 <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
-                  <span>{t("August 15 – September 5, 2026", "ಆಗಸ್ಟ್ 15 – ಸೆಪ್ಟೆಂಬರ್ 5, 2026")}</span>
+                  <span>{t("November 10 – December 8, 2026", "ನವೆಂಬರ್ 10 – ಡಿಸೆಂಬರ್ 8, 2026")}</span>
                   <span>·</span>
-                  <span>{t("Four Saturdays", "ನಾಲ್ಕು ಶನಿವಾರಗಳು")}</span>
+                  <span>{t("Deepotsava on December 4 & 5", "ಡಿಸೆಂಬರ್ 4 ಮತ್ತು 5ರಂದು ದೀಪೋತ್ಸವ")}</span>
                 </div>
                 <p className="mt-3 text-ink/90 leading-relaxed">
                   {t(
-                    "Through the month of Shravana, each Saturday brings a vishesha pooja and alankara for the Swamys. All devotees are welcome.",
-                    "ಶ್ರಾವಣ ಮಾಸದುದ್ದಕ್ಕೂ, ಪ್ರತಿ ಶನಿವಾರ ಸ್ವಾಮಿಗಳಿಗೆ ವಿಶೇಷ ಪೂಜೆ ಮತ್ತು ಅಲಂಕಾರ ನಡೆಯುತ್ತದೆ. ಎಲ್ಲಾ ಭಕ್ತರಿಗೂ ಸ್ವಾಗತ."
+                    "Karthika is the month of the lamp. Through it a vishesha pooja is offered to the Swamys each day, and on the evenings of December 4 and 5 the temple is lit for the Karthika Deepotsava. Take up a day's pooja in your family's name, one family per day, or offer deepas for the Deepotsava.",
+                    "ಕಾರ್ತಿಕ ದೀಪದ ಮಾಸ. ಮಾಸದುದ್ದಕ್ಕೂ ಪ್ರತಿದಿನ ಸ್ವಾಮಿಗಳಿಗೆ ವಿಶೇಷ ಪೂಜೆ ನಡೆಯುತ್ತದೆ, ಮತ್ತು ಡಿಸೆಂಬರ್ 4 ಮತ್ತು 5ರ ಸಂಜೆ ಕಾರ್ತಿಕ ದೀಪೋತ್ಸವಕ್ಕೆ ದೇವಸ್ಥಾನ ದೀಪಗಳಿಂದ ಬೆಳಗುತ್ತದೆ. ಒಂದು ದಿನದ ಪೂಜೆಯನ್ನು ನಿಮ್ಮ ಕುಟುಂಬದ ಹೆಸರಿನಲ್ಲಿ ಕೈಗೊಳ್ಳಿ (ದಿನಕ್ಕೆ ಒಂದು ಕುಟುಂಬ), ಅಥವಾ ದೀಪೋತ್ಸವಕ್ಕೆ ದೀಪಗಳನ್ನು ಸಮರ್ಪಿಸಿ."
                   )}
                 </p>
                 <ul className="mt-3 space-y-2 text-sm text-muted">
                   <li className="flex gap-3">
-                    <span className="numeral text-ink shrink-0" style={{ minWidth: "5.4rem" }}>{t("Aug 15", "ಆಗಸ್ಟ್ 15")}</span>
-                    <span>{t("1st Saturday · Vishesha pooja & alankara", "ಮೊದಲ ಶನಿವಾರ · ವಿಶೇಷ ಪೂಜೆ ಮತ್ತು ಅಲಂಕಾರ")}</span>
+                    <span className="numeral text-ink shrink-0" style={{ minWidth: "5.4rem" }}>{t("Dec 2 – 8", "ಡಿಸೆಂಬರ್ 2 – 8")}</span>
+                    <span>{t("Daily Karthika pooja · one family per day", "ಪ್ರತಿದಿನ ಕಾರ್ತಿಕ ಪೂಜೆ · ದಿನಕ್ಕೆ ಒಂದು ಕುಟುಂಬ")}</span>
                   </li>
                   <li className="flex gap-3">
-                    <span className="numeral text-ink shrink-0" style={{ minWidth: "5.4rem" }}>{t("Aug 22", "ಆಗಸ್ಟ್ 22")}</span>
-                    <span>{t("2nd Saturday · Vishesha pooja & alankara", "ಎರಡನೇ ಶನಿವಾರ · ವಿಶೇಷ ಪೂಜೆ ಮತ್ತು ಅಲಂಕಾರ")}</span>
+                    <span className="numeral text-ink shrink-0" style={{ minWidth: "5.4rem" }}>{t("Dec 4", "ಡಿಸೆಂಬರ್ 4")}</span>
+                    <span>{t("Karthika Deepotsava, evening · 11, 108 or 1,008 deepas", "ಕಾರ್ತಿಕ ದೀಪೋತ್ಸವ, ಸಂಜೆ · 11, 108 ಅಥವಾ 1,008 ದೀಪಗಳು")}</span>
                   </li>
                   <li className="flex gap-3">
-                    <span className="numeral text-ink shrink-0" style={{ minWidth: "5.4rem" }}>{t("Aug 29", "ಆಗಸ್ಟ್ 29")}</span>
-                    <span>{t("3rd Saturday · Vishesha pooja & alankara", "ಮೂರನೇ ಶನಿವಾರ · ವಿಶೇಷ ಪೂಜೆ ಮತ್ತು ಅಲಂಕಾರ")}</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="numeral text-ink shrink-0" style={{ minWidth: "5.4rem" }}>{t("Sep 5", "ಸೆಪ್ಟೆಂಬರ್ 5")}</span>
-                    <span>{t("4th Saturday · Vishesha pooja & alankara", "ನಾಲ್ಕನೇ ಶನಿವಾರ · ವಿಶೇಷ ಪೂಜೆ ಮತ್ತು ಅಲಂಕಾರ")}</span>
+                    <span className="numeral text-ink shrink-0" style={{ minWidth: "5.4rem" }}>{t("Dec 5", "ಡಿಸೆಂಬರ್ 5")}</span>
+                    <span>{t("Karthika Deepotsava, evening · 11, 108 or 1,008 deepas", "ಕಾರ್ತಿಕ ದೀಪೋತ್ಸವ, ಸಂಜೆ · 11, 108 ಅಥವಾ 1,008 ದೀಪಗಳು")}</span>
                   </li>
                 </ul>
-                <p className="mt-4">
-                  <Link href="/sevas?pooja=shravana-shanivara#book" className="btn btn-primary">
-                    {t("Book this pooja →", "ಈ ಪೂಜೆಯನ್ನು ಬುಕ್ ಮಾಡಿ →")}
+                <div className="mt-4 flex gap-3 flex-wrap">
+                  <Link href="/sevas?pooja=karthika-masa-pooja#book" className="btn btn-primary">
+                    {t("Book a day's pooja →", "ಒಂದು ದಿನದ ಪೂಜೆ ಬುಕ್ ಮಾಡಿ →")}
                   </Link>
-                </p>
+                  <Link href="/sevas?pooja=karthika-deepotsava-108#book" className="btn btn-secondary">
+                    {t("Offer deepas →", "ದೀಪಗಳನ್ನು ಸಮರ್ಪಿಸಿ →")}
+                  </Link>
+                </div>
               </div>
             </ScrollReveal>
 
+            <div className="eyebrow mt-12 mb-2" style={{ color: "var(--text-muted)" }}>
+              {t("Past observances", "ಗತ ಆಚರಣೆಗಳು")}
+            </div>
+
             {/* Sharad Navaratri */}
-            <ScrollReveal className="grid grid-cols-12 gap-5 py-8 border-b border-line">
+            <ScrollReveal className="grid grid-cols-12 gap-5 py-8 border-b border-line opacity-60">
               <div className="col-span-3 sm:col-span-2">
-                <div className="eyebrow">{t("Oct", "ಅಕ್ಟೋಬರ್")}</div>
-                <div className="numeral text-5xl mt-1">10</div>
+                <div className="eyebrow" style={{ color: "var(--text-muted)" }}>{t("Oct", "ಅಕ್ಟೋಬರ್")}</div>
+                <div className="numeral text-5xl mt-1 text-muted">10</div>
               </div>
               <div className="col-span-9 sm:col-span-10">
-                <h3 className="display text-2xl sm:text-3xl mt-1">{t("Sharad Navaratri", "ಶರನ್ನವರಾತ್ರಿ")}</h3>
+                <h3 className="display text-2xl sm:text-3xl mt-1">
+                  {t("Sharad Navaratri ", "ಶರನ್ನವರಾತ್ರಿ ")}
+                  <span className="ml-2 align-middle inline-block text-[10px] tracking-[0.2em] uppercase border border-line text-muted px-2 py-1" style={{ borderRadius: "var(--radius-pill)" }}>
+                    {t("Past", "ಗತ")}
+                  </span>
+                </h3>
                 <div className="rule-faint mt-3 mb-3"></div>
                 <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
                   <span>{t("October 10 – 18, 2026", "ಅಕ್ಟೋಬರ್ 10 – 18, 2026")}</span>
                   <span>·</span>
                   <span>{t("Nightly 6:30 PM", "ಪ್ರತಿ ರಾತ್ರಿ ಸಂಜೆ 6:30")}</span>
                 </div>
-                <p className="mt-3 text-ink/90 leading-relaxed" dangerouslySetInnerHTML={{
+                <p className="mt-3 text-muted leading-relaxed" dangerouslySetInnerHTML={{
                   __html: t(
                     'Nine evenings of alankara, classical music kacheris, and Vidya Hayagreeva archana for students sitting for exams. <a href="/sevas#aksharabhyasam" class="link">Aksharabyasa</a> for young children is offered on Vijayadashami.',
                     'ಒಂಬತ್ತು ಸಂಜೆಗಳ ಅಲಂಕಾರ, ಶಾಸ್ತ್ರೀಯ ಸಂಗೀತ ಕಚೇರಿಗಳು, ಮತ್ತು ಪರೀಕ್ಷೆ ಬರೆಯುವ ವಿದ್ಯಾರ್ಥಿಗಳಿಗಾಗಿ ವಿದ್ಯಾ ಹಯಗ್ರೀವ ಅರ್ಚನೆ. ವಿಜಯದಶಮಿಯಂದು ಚಿಕ್ಕ ಮಕ್ಕಳಿಗೆ <a href="/sevas#aksharabhyasam" class="link">ಅಕ್ಷರಾಭ್ಯಾಸ</a> ನಡೆಸಲಾಗುತ್ತದೆ.'
@@ -108,9 +121,54 @@ export default function EventsPage() {
               </div>
             </ScrollReveal>
 
-            <div className="eyebrow mt-12 mb-2" style={{ color: "var(--text-muted)" }}>
-              {t("Past observances", "ಗತ ಆಚರಣೆಗಳು")}
-            </div>
+            {/* Shravana Shanivara */}
+            <ScrollReveal className="grid grid-cols-12 gap-5 py-8 border-b border-line opacity-60">
+              <div className="col-span-3 sm:col-span-2">
+                <div className="eyebrow" style={{ color: "var(--text-muted)" }}>{t("Aug", "ಆಗಸ್ಟ್")}</div>
+                <div className="numeral text-5xl mt-1 leading-none text-muted">
+                  15<span className="text-2xl text-muted">–</span>
+                </div>
+              </div>
+              <div className="col-span-9 sm:col-span-10">
+                <h3 className="display text-2xl sm:text-3xl mt-1">
+                  {t("Shravana Shanivara ", "ಶ್ರಾವಣ ಶನಿವಾರ ")}
+                  <span className="ml-2 align-middle inline-block text-[10px] tracking-[0.2em] uppercase border border-line text-muted px-2 py-1" style={{ borderRadius: "var(--radius-pill)" }}>
+                    {t("Past", "ಗತ")}
+                  </span>
+                </h3>
+                <p className="mt-1 text-muted">{t("Vishesha pooja & alankara, every Saturday of Shravana", "ಶ್ರಾವಣದ ಪ್ರತಿ ಶನಿವಾರ ವಿಶೇಷ ಪೂಜೆ ಮತ್ತು ಅಲಂಕಾರ")}</p>
+                <div className="rule-faint mt-3 mb-3"></div>
+                <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+                  <span>{t("August 15 – September 5, 2026", "ಆಗಸ್ಟ್ 15 – ಸೆಪ್ಟೆಂಬರ್ 5, 2026")}</span>
+                  <span>·</span>
+                  <span>{t("Four Saturdays", "ನಾಲ್ಕು ಶನಿವಾರಗಳು")}</span>
+                </div>
+                <p className="mt-3 text-muted leading-relaxed">
+                  {t(
+                    "Through the month of Shravana, each Saturday brings a vishesha pooja and alankara for the Swamys. All devotees are welcome.",
+                    "ಶ್ರಾವಣ ಮಾಸದುದ್ದಕ್ಕೂ, ಪ್ರತಿ ಶನಿವಾರ ಸ್ವಾಮಿಗಳಿಗೆ ವಿಶೇಷ ಪೂಜೆ ಮತ್ತು ಅಲಂಕಾರ ನಡೆಯುತ್ತದೆ. ಎಲ್ಲಾ ಭಕ್ತರಿಗೂ ಸ್ವಾಗತ."
+                  )}
+                </p>
+                <ul className="mt-3 space-y-2 text-sm text-muted">
+                  <li className="flex gap-3">
+                    <span className="numeral text-muted shrink-0" style={{ minWidth: "5.4rem" }}>{t("Aug 15", "ಆಗಸ್ಟ್ 15")}</span>
+                    <span>{t("1st Saturday · Vishesha pooja & alankara", "ಮೊದಲ ಶನಿವಾರ · ವಿಶೇಷ ಪೂಜೆ ಮತ್ತು ಅಲಂಕಾರ")}</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="numeral text-muted shrink-0" style={{ minWidth: "5.4rem" }}>{t("Aug 22", "ಆಗಸ್ಟ್ 22")}</span>
+                    <span>{t("2nd Saturday · Vishesha pooja & alankara", "ಎರಡನೇ ಶನಿವಾರ · ವಿಶೇಷ ಪೂಜೆ ಮತ್ತು ಅಲಂಕಾರ")}</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="numeral text-muted shrink-0" style={{ minWidth: "5.4rem" }}>{t("Aug 29", "ಆಗಸ್ಟ್ 29")}</span>
+                    <span>{t("3rd Saturday · Vishesha pooja & alankara", "ಮೂರನೇ ಶನಿವಾರ · ವಿಶೇಷ ಪೂಜೆ ಮತ್ತು ಅಲಂಕಾರ")}</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="numeral text-muted shrink-0" style={{ minWidth: "5.4rem" }}>{t("Sep 5", "ಸೆಪ್ಟೆಂಬರ್ 5")}</span>
+                    <span>{t("4th Saturday · Vishesha pooja & alankara", "ನಾಲ್ಕನೇ ಶನಿವಾರ · ವಿಶೇಷ ಪೂಜೆ ಮತ್ತು ಅಲಂಕಾರ")}</span>
+                  </li>
+                </ul>
+              </div>
+            </ScrollReveal>
 
             {/* Hayagreeva Jayanthi */}
             <ScrollReveal className="grid grid-cols-12 gap-5 py-8 border-b border-line opacity-60">

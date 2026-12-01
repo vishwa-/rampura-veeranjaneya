@@ -21,7 +21,11 @@ async function handleAdminRequest(request: Request) {
   try {
     // 1. poojas.list (GET)
     if (action === "poojas.list" && request.method === "GET") {
-      const { data, error } = await supa.from("poojas").select("*").order("created_at");
+      const { data, error } = await supa
+        .from("poojas")
+        .select("*")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: true });
       if (error) throw error;
       return NextResponse.json({ poojas: data });
     }
@@ -40,12 +44,18 @@ async function handleAdminRequest(request: Request) {
         amount_paise: Number.isInteger(b.amount_paise) && b.amount_paise > 0 ? b.amount_paise : null,
         capacity: b.capacity == null || b.capacity === "" ? null : Number(b.capacity),
         active: b.active !== false,
+        badge_en: cleanField(b.badge_en, 40),
+        badge_kn: cleanField(b.badge_kn, 40),
+        sort_order: b.sort_order == null || b.sort_order === "" ? 100 : Number(b.sort_order),
       };
 
       if (!row.slug || !row.name_en || !row.name_kn || !row.amount_paise) {
         return NextResponse.json({ error: "bad_request" }, { status: 400 });
       }
       if (row.capacity != null && (!Number.isInteger(row.capacity) || row.capacity < 1)) {
+        return NextResponse.json({ error: "bad_request" }, { status: 400 });
+      }
+      if (!Number.isInteger(row.sort_order) || row.sort_order < 0 || row.sort_order > 9999) {
         return NextResponse.json({ error: "bad_request" }, { status: 400 });
       }
 

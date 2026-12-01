@@ -2,16 +2,13 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "rampura",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8788", "--bind", "127.0.0.1", "--directory", "/Users/vishwanath/dev/projects/websites/rampura-veeranjaneya"],
-      "port": 8788
-    },
-    {
-      "name": "rampura-booking-mock",
-      "runtimeExecutable": "node",
-      "runtimeArgs": ["/Users/vishwanath/dev/projects/websites/rampura-veeranjaneya/scripts/dev-server.mjs", "8799"],
-      "port": 8799
+      "name": "rampura-next",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/vishwanath/dev/projects/websites/rampura-veeranjaneya && exec /Users/vishwanath/.nvm/versions/node/v22.22.3/bin/node node_modules/next/dist/bin/next dev --port 3000"
+      ],
+      "port": 3000
     }
   ]
 }

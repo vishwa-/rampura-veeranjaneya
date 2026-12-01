@@ -136,7 +136,7 @@ export const PoojaCarousel: React.FC = () => {
                   {/* Top Badge & Dakshina */}
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <span className="text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded bg-[#FAF4ED] text-[#C44D12] border border-[#F0DFCD]">
-                      {t("Sanctum Seva", "ಗರ್ಭಗುಡಿ ಸೇವೆ")}
+                      {p.badge_en ? t(p.badge_en, p.badge_kn || undefined) : t("Sanctum Seva", "ಗರ್ಭಗುಡಿ ಸೇವೆ")}
                     </span>
                     <span className="text-xl font-bold font-mono text-[#7C1D24] tabular-nums">
                       {formatDakshina(p.amount_paise)}
@@ -167,7 +167,7 @@ export const PoojaCarousel: React.FC = () => {
                   </span>
 
                   <Link
-                    href={`/sevas#book`}
+                    href={`/sevas?pooja=${encodeURIComponent(p.slug)}#book`}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-[#7C1D24] text-white hover:bg-[#96262E] transition shadow-sm"
                   >
                     <span>{t("Book →", "ಬುಕ್ ಮಾಡಿ →")}</span>

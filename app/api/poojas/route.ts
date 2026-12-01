@@ -9,8 +9,9 @@ export async function GET() {
     const supa = db();
     const { data: poojas, error } = await supa
       .from("poojas")
-      .select("id, slug, name_en, name_kn, desc_en, desc_kn, amount_paise, capacity, active, created_at")
+      .select("id, slug, name_en, name_kn, desc_en, desc_kn, amount_paise, capacity, active, created_at, badge_en, badge_kn, sort_order")
       .eq("active", true)
+      .order("sort_order", { ascending: true })
       .order("created_at", { ascending: true });
 
     if (error) {

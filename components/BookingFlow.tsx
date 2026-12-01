@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useId } from "react";
+import React, { useState, useEffect, useCallback, useId, useRef } from "react";
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { Pooja, PoojaDate } from "@/lib/types";
 import { PoojaCalendar } from "@/components/PoojaCalendar";
@@ -29,9 +29,11 @@ const NAKSHATRAS_LIST: [string, string][] = [
 
 interface BookingFlowProps {
   selectedPoojaId?: string | null;
+  /** Pooja slug from a deep link (/sevas?pooja=slug#book); applied once after load. */
+  selectedPoojaSlug?: string | null;
 }
 
-export const BookingFlow: React.FC<BookingFlowProps> = ({ selectedPoojaId }) => {
+export const BookingFlow: React.FC<BookingFlowProps> = ({ selectedPoojaId, selectedPoojaSlug }) => {
   const { isKn, t } = useLanguage();
   const nakshatraDatalistId = useId();
 
@@ -145,6 +147,20 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({ selectedPoojaId }) => 
       setSelPooja(selectedPoojaId || poojas[0].id);
     }
   }, [loaded, poojas, selPooja, selectedPoojaId]);
+
+  // Deep link: preselect the pooja named in ?pooja=slug once the list loads,
+  // then bring the booking flow into view (the showcase sits above it).
+  const slugApplied = useRef(false);
+  useEffect(() => {
+    if (!loaded || !selectedPoojaSlug || slugApplied.current) return;
+    slugApplied.current = true;
+    const match = poojas.find((p) => p.slug === selectedPoojaSlug);
+    if (!match) return;
+    setSelPooja(match.id);
+    window.setTimeout(() => {
+      document.getElementById("bookFlowSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+  }, [loaded, poojas, selectedPoojaSlug]);
 
   const bookable = (d: PoojaDate) => d.status === "open" && (d.remaining == null || d.remaining > 0);
   const datesFor = (poojaId: string) => dates.filter((d) => d.pooja_id === poojaId);
@@ -371,6 +387,9 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({ selectedPoojaId }) => 
                       tabIndex={0}
                       onClick={() => setSelPooja(p.id)}
                     >
+                      {p.badge_en && (
+                        <div className="eyebrow text-accent mb-2">{t(p.badge_en, p.badge_kn || undefined)}</div>
+                      )}
                       <div className="bk-prow1">
                         <h3 className="display text-xl sm:text-2xl">{isKn ? p.name_kn : p.name_en}</h3>
                         <div className="numeral text-2xl text-accent shrink-0">{rupees(p.amount_paise)}</div>

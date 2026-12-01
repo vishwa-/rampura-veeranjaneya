@@ -10,13 +10,14 @@ import { PoojaCarousel } from "@/components/PoojaCarousel";
 
 export default function HomePage() {
   const { t } = useLanguage();
-  const [showAnnouncement, setShowAnnouncement] = useState(true);
+  const [showAnnouncement, setShowAnnouncement] = useState(false);
 
   useEffect(() => {
-    const hideAfter = Date.parse("2026-09-06T00:00:00+05:30");
-    if (!isNaN(hideAfter) && Date.now() >= hideAfter) {
-      setShowAnnouncement(false);
-    }
+    // Shown only inside its window (IST), so an expired notice never flashes on load.
+    const showFrom = Date.parse("2026-12-01T00:00:00+05:30");
+    const hideAfter = Date.parse("2026-12-09T00:00:00+05:30");
+    const now = Date.now();
+    setShowAnnouncement(now >= showFrom && now < hideAfter);
   }, []);
 
   return (
@@ -24,7 +25,7 @@ export default function HomePage() {
       {/* Announcement Bar */}
       {showAnnouncement && (
         <Link
-          href="/events"
+          href="/sevas#book"
           className="block bg-dark"
           style={{ textDecoration: "none" }}
         >
@@ -33,18 +34,18 @@ export default function HomePage() {
             style={{ padding: "11px clamp(1rem,5vw,4rem)" }}
           >
             <span className="font-kn" style={{ color: "var(--brass-300)", fontSize: 13 }}>
-              {t("Shravana at Rampura", "ರಾಂಪುರದಲ್ಲಿ ಶ್ರಾವಣ")}
+              {t("Karthika Masa at Rampura", "ರಾಂಪುರದಲ್ಲಿ ಕಾರ್ತಿಕ ಮಾಸ")}
             </span>
             <span style={{ color: "var(--border-on-dark)" }}>·</span>
             <span style={{ fontFamily: "var(--font-serif)", fontSize: 14, color: "var(--cream-50)" }}>
               {t(
-                "Vishesha pooja every Saturday · Hayagreeva Jayanthi Aug 27 · Mandalabhisheka Aug 29–30",
-                "ಪ್ರತಿ ಶನಿವಾರ ವಿಶೇಷ ಪೂಜೆ · ಹಯಗ್ರೀವ ಜಯಂತಿ ಆಗಸ್ಟ್ 27 · ಮಂಡಲಾಭಿಷೇಕ ಆಗಸ್ಟ್ 29–30"
+                "Daily Karthika pooja, one family a day · Karthika Deepotsava, Dec 4 & 5",
+                "ಪ್ರತಿದಿನ ಕಾರ್ತಿಕ ಪೂಜೆ, ದಿನಕ್ಕೆ ಒಂದು ಕುಟುಂಬ · ಕಾರ್ತಿಕ ದೀಪೋತ್ಸವ, ಡಿಸೆಂಬರ್ 4 ಮತ್ತು 5"
               )}
             </span>
             <span style={{ color: "var(--border-on-dark)" }}>·</span>
             <span style={{ fontFamily: "var(--font-ui)", fontSize: 11, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--accent-primary)" }}>
-              {t("All events →", "ಎಲ್ಲಾ ಕಾರ್ಯಕ್ರಮಗಳು →")}
+              {t("Book now →", "ಈಗ ಬುಕ್ ಮಾಡಿ →")}
             </span>
           </div>
         </Link>

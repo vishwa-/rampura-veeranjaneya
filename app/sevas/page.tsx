@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/lib/context/LanguageContext";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -11,6 +11,13 @@ import { VidyaSevaSection } from "@/components/VidyaSevaSection";
 export default function SevasPage() {
   const { t } = useLanguage();
   const [selectedPoojaId, setSelectedPoojaId] = useState<string | null>(null);
+  // Deep link support: /sevas?pooja=<slug>#book preselects that pooja.
+  // Read from window (not useSearchParams) so the page needs no Suspense boundary.
+  const [deepLinkSlug, setDeepLinkSlug] = useState<string | null>(null);
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("pooja");
+    if (slug) setDeepLinkSlug(slug);
+  }, []);
 
   return (
     <>
@@ -141,7 +148,7 @@ export default function SevasPage() {
 
           <div id="bookFlowSection" className="pt-10 border-t border-line/70">
             {/* Dynamic Booking Flow Component */}
-            <BookingFlow selectedPoojaId={selectedPoojaId} />
+            <BookingFlow selectedPoojaId={selectedPoojaId} selectedPoojaSlug={deepLinkSlug} />
           </div>
         </div>
       </section>

@@ -48,6 +48,9 @@ export const AdminDashboard: React.FC = () => {
     rupees: "",
     capacity: "",
     active: true,
+    badge_en: "",
+    badge_kn: "",
+    sort_order: "",
   });
   const [poojaStatus, setPoojaStatus] = useState("");
 
@@ -287,6 +290,9 @@ export const AdminDashboard: React.FC = () => {
           amount_paise: Math.round(Number(poojaForm.rupees) * 100),
           capacity: poojaForm.capacity === "" ? null : Number(poojaForm.capacity),
           active: poojaForm.active,
+          badge_en: poojaForm.badge_en,
+          badge_kn: poojaForm.badge_kn,
+          sort_order: poojaForm.sort_order === "" ? null : Number(poojaForm.sort_order),
         },
       });
       setPoojaStatus("Saved.");
@@ -308,6 +314,9 @@ export const AdminDashboard: React.FC = () => {
       rupees: "",
       capacity: "",
       active: true,
+      badge_en: "",
+      badge_kn: "",
+      sort_order: "",
     });
   };
 
@@ -322,6 +331,9 @@ export const AdminDashboard: React.FC = () => {
       rupees: String(p.amount_paise / 100),
       capacity: p.capacity != null ? String(p.capacity) : "",
       active: p.active,
+      badge_en: p.badge_en || "",
+      badge_kn: p.badge_kn || "",
+      sort_order: p.sort_order != null ? String(p.sort_order) : "",
     });
   };
 
@@ -1295,6 +1307,11 @@ export const AdminDashboard: React.FC = () => {
                             <div>{p.name_en}</div>
                             <div className="ad-note font-kn">{p.name_kn}</div>
                             <div className="ad-note">{p.slug}</div>
+                            {(p.badge_en || (p.sort_order != null && p.sort_order !== 100)) && (
+                              <div className="ad-note">
+                                {p.badge_en ? `Badge: ${p.badge_en}` : "No badge"} · order {p.sort_order ?? 100}
+                              </div>
+                            )}
                           </td>
                           <td className="numeral">{rupees(p.amount_paise)}</td>
                           <td>{p.capacity == null ? "Unlimited" : p.capacity}</td>
@@ -1423,6 +1440,45 @@ export const AdminDashboard: React.FC = () => {
                       </span>
                     </label>
                   </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                    <label className="block">
+                      <span className="eyebrow">Badge (English)</span>
+                      <input
+                        className="field mt-2"
+                        maxLength={40}
+                        placeholder="e.g. Karthika Masa"
+                        value={poojaForm.badge_en}
+                        onChange={(e) => setPoojaForm({ ...poojaForm, badge_en: e.target.value })}
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="eyebrow">Badge (Kannada)</span>
+                      <input
+                        className="field mt-2 font-kn"
+                        maxLength={40}
+                        placeholder="ಉದಾ. ಕಾರ್ತಿಕ ಮಾಸ"
+                        value={poojaForm.badge_kn}
+                        onChange={(e) => setPoojaForm({ ...poojaForm, badge_kn: e.target.value })}
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="eyebrow">Display order</span>
+                      <input
+                        className="field mt-2"
+                        type="number"
+                        min="0"
+                        max="9999"
+                        step="1"
+                        placeholder="100 (lower shows first)"
+                        value={poojaForm.sort_order}
+                        onChange={(e) => setPoojaForm({ ...poojaForm, sort_order: e.target.value })}
+                      />
+                    </label>
+                  </div>
+                  <p className="ad-note">
+                    Badge replaces the default &ldquo;Sanctum Seva&rdquo; label on the pooja cards; leave blank for daily sevas. Festival poojas get a lower display order (e.g. 10) so they are listed first.
+                  </p>
 
                   <div className="flex gap-3">
                     <button type="submit" className="btn btn-primary">

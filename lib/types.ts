@@ -9,6 +9,9 @@ export interface Pooja {
   capacity?: number | null;
   active: boolean;
   created_at?: string;
+  badge_en?: string | null;
+  badge_kn?: string | null;
+  sort_order?: number | null;
 }
 
 export interface PoojaDate {

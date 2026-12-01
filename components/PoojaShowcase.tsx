@@ -87,7 +87,7 @@ export const PoojaShowcase: React.FC<PoojaShowcaseProps> = ({ onSelectPooja }) =
             {/* Top decorative subtle corner */}
             <div className="flex items-start justify-between gap-4 mb-4">
               <span className="eyebrow text-accent">
-                {t("Sanctum Seva", "ಗರ್ಭಗುಡಿ ಸೇವೆ")}
+                {p.badge_en ? t(p.badge_en, p.badge_kn || undefined) : t("Sanctum Seva", "ಗರ್ಭಗುಡಿ ಸೇವೆ")}
               </span>
               <span
                 className="numeral text-xl font-bold tracking-tight text-accent tabular-nums px-3 py-1 bg-surface border border-line"
