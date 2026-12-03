@@ -12,7 +12,8 @@
   --k-parch: #f3e4c4;
   --k-cream: #fbf1dc;
   --k-night: #1b110b;
-  --colw: min(100vw, 540px);
+  /* As wide as the painting is at full screen height, so laptops show the whole card. */
+  --colw: min(100vw, max(400px, min(540px, calc(100svh * 0.5581))));
   position: relative;
   min-height: 100vh;
   background: var(--k-night);
