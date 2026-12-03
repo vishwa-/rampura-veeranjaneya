@@ -230,7 +230,10 @@ export const KarthikaInvitation: React.FC = () => {
             </div>
 
             <div className="flex gap-3 justify-center flex-wrap" style={{ marginTop: "1.9rem" }}>
-              <a href={MAP_DIR} target="_blank" rel="noopener" className="btn btn-lg inv-btn-m">
+              <Link href="/karthika" className="btn btn-lg inv-btn-m">
+                {t("Open the invitation ✦", "ಆಹ್ವಾನ ಪತ್ರಿಕೆ ತೆರೆಯಿರಿ ✦")}
+              </Link>
+              <a href={MAP_DIR} target="_blank" rel="noopener" className="btn btn-lg inv-btn-g">
                 {t("Get directions", "ದಾರಿ ಪಡೆಯಿರಿ")}
               </a>
               <a href={CALENDAR_URL} target="_blank" rel="noopener" className="btn btn-lg inv-btn-g">

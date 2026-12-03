@@ -79,7 +79,7 @@ export default function EventsPage() {
                   </li>
                 </ul>
                 <div className="mt-4 flex gap-3 flex-wrap">
-                  <Link href="/#invitation" className="btn btn-primary">
+                  <Link href="/karthika" className="btn btn-primary">
                     {t("View invitation →", "ಆಹ್ವಾನ ಪತ್ರಿಕೆ ನೋಡಿ →")}
                   </Link>
                   <Link href="/sevas?pooja=karthika-deepa-seva-108#book" className="btn btn-secondary">

@@ -4,6 +4,7 @@ import { LanguageProvider } from "@/lib/context/LanguageContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ActionBar } from "@/components/ActionBar";
+import { SiteChrome } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   title: "Sri Kshetra Rampura · Sri Kubera Anjaneyaswamy Temple",
@@ -56,10 +57,14 @@ export default function RootLayout({
       </head>
       <body className="bg-bg text-ink">
         <LanguageProvider>
-          <Header />
+          <SiteChrome>
+            <Header />
+          </SiteChrome>
           <main>{children}</main>
-          <Footer />
-          <ActionBar />
+          <SiteChrome>
+            <Footer />
+            <ActionBar />
+          </SiteChrome>
         </LanguageProvider>
       </body>
     </html>

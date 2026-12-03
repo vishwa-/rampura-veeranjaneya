@@ -26,7 +26,7 @@ export default function HomePage() {
       {/* Announcement Bar */}
       {showAnnouncement && (
         <Link
-          href="/#invitation"
+          href="/karthika"
           className="block bg-dark"
           style={{ textDecoration: "none" }}
         >
