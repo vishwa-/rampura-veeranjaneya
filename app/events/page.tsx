@@ -36,54 +36,57 @@ export default function EventsPage() {
           <div className="lg:col-span-2">
             <div className="eyebrow mb-2">{t("Upcoming", "ಮುಂಬರುವ")}</div>
 
-            {/* Karthika Masa: daily pooja + Deepotsava (Nov 10 – Dec 8, 2026) */}
+            {/* Karthika Masa: annual Karthika Masa Pooja (Dec 5–6) + daily pooja (Dec 4–8), 2026 */}
             <ScrollReveal className="grid grid-cols-12 gap-5 py-8 border-b border-line" id="karthika" style={{ scrollMarginTop: "7rem" }}>
               <div className="col-span-3 sm:col-span-2">
-                <div className="eyebrow">{t("Nov", "ನವೆಂಬರ್")}</div>
+                <div className="eyebrow">{t("Dec", "ಡಿಸೆಂಬರ್")}</div>
                 <div className="numeral text-5xl mt-1 leading-none">
-                  10<span className="text-2xl text-muted">–</span>
+                  5<span className="text-2xl text-muted">–6</span>
                 </div>
               </div>
               <div className="col-span-9 sm:col-span-10">
                 <h3 className="display text-2xl sm:text-3xl mt-1">
-                  {t("Karthika Masa ", "ಕಾರ್ತಿಕ ಮಾಸ ")}
+                  {t("Karthika Masa Pooja ", "ಕಾರ್ತಿಕ ಮಾಸ ಪೂಜೆ ")}
                   <span className="ml-2 align-middle inline-block text-[10px] tracking-[0.2em] uppercase bg-accent text-white px-2 py-1" style={{ borderRadius: "var(--radius-pill)" }}>
-                    {t("Now underway", "ಈಗ ನಡೆಯುತ್ತಿದೆ")}
+                    {t("This weekend", "ಈ ವಾರಾಂತ್ಯ")}
                   </span>
                 </h3>
-                <p className="mt-1 text-muted">{t("Daily Karthika pooja and the Karthika Deepotsava", "ಪ್ರತಿದಿನ ಕಾರ್ತಿಕ ಪೂಜೆ ಮತ್ತು ಕಾರ್ತಿಕ ದೀಪೋತ್ಸವ")}</p>
+                <p className="mt-1 text-muted">{t("The annual Karthika celebration at Rampura, hosted by the Devatha family", "ದೇವತಾ ಕುಟುಂಬದ ಆತಿಥ್ಯದಲ್ಲಿ ರಾಂಪುರದ ವಾರ್ಷಿಕ ಕಾರ್ತಿಕ ಉತ್ಸವ")}</p>
                 <div className="rule-faint mt-3 mb-3"></div>
                 <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
-                  <span>{t("November 10 – December 8, 2026", "ನವೆಂಬರ್ 10 – ಡಿಸೆಂಬರ್ 8, 2026")}</span>
+                  <span>{t("Saturday – Sunday · December 5 – 6, 2026", "ಶನಿವಾರ – ಭಾನುವಾರ · ಡಿಸೆಂಬರ್ 5 – 6, 2026")}</span>
                   <span>·</span>
-                  <span>{t("Deepotsava on December 4 & 5", "ಡಿಸೆಂಬರ್ 4 ಮತ್ತು 5ರಂದು ದೀಪೋತ್ಸವ")}</span>
+                  <span>{t("All devotees welcome", "ಎಲ್ಲಾ ಭಕ್ತರಿಗೂ ಸ್ವಾಗತ")}</span>
                 </div>
                 <p className="mt-3 text-ink/90 leading-relaxed">
                   {t(
-                    "Karthika is the month of the lamp. Through it a vishesha pooja is offered to the Swamys each day, and on the evenings of December 4 and 5 the temple is lit for the Karthika Deepotsava. Take up a day's pooja in your family's name, one family per day, or offer deepas for the Deepotsava.",
-                    "ಕಾರ್ತಿಕ ದೀಪದ ಮಾಸ. ಮಾಸದುದ್ದಕ್ಕೂ ಪ್ರತಿದಿನ ಸ್ವಾಮಿಗಳಿಗೆ ವಿಶೇಷ ಪೂಜೆ ನಡೆಯುತ್ತದೆ, ಮತ್ತು ಡಿಸೆಂಬರ್ 4 ಮತ್ತು 5ರ ಸಂಜೆ ಕಾರ್ತಿಕ ದೀಪೋತ್ಸವಕ್ಕೆ ದೇವಸ್ಥಾನ ದೀಪಗಳಿಂದ ಬೆಳಗುತ್ತದೆ. ಒಂದು ದಿನದ ಪೂಜೆಯನ್ನು ನಿಮ್ಮ ಕುಟುಂಬದ ಹೆಸರಿನಲ್ಲಿ ಕೈಗೊಳ್ಳಿ (ದಿನಕ್ಕೆ ಒಂದು ಕುಟುಂಬ), ಅಥವಾ ದೀಪೋತ್ಸವಕ್ಕೆ ದೀಪಗಳನ್ನು ಸಮರ್ಪಿಸಿ."
+                    "Karthika is the month of the lamp. The celebration begins with deepam lighting on Saturday evening and closes with homa and abhishekam on Sunday morning, with dinner and lunch for all. Through the last days of the month you may also take up a day's Karthika pooja in your family's name, one family per day, or offer deepas for Saturday's deepam lighting.",
+                    "ಕಾರ್ತಿಕ ದೀಪದ ಮಾಸ. ಉತ್ಸವವು ಶನಿವಾರ ಸಂಜೆ ದೀಪ ಪ್ರಜ್ವಲನದೊಂದಿಗೆ ಆರಂಭವಾಗಿ, ಭಾನುವಾರ ಬೆಳಿಗ್ಗೆ ಹೋಮ ಮತ್ತು ಅಭಿಷೇಕದೊಂದಿಗೆ ಮುಕ್ತಾಯವಾಗುತ್ತದೆ; ಎಲ್ಲರಿಗೂ ರಾತ್ರಿ ಮತ್ತು ಮಧ್ಯಾಹ್ನದ ಭೋಜನ. ಮಾಸದ ಕೊನೆಯ ದಿನಗಳಲ್ಲಿ ಒಂದು ದಿನದ ಕಾರ್ತಿಕ ಪೂಜೆಯನ್ನು ನಿಮ್ಮ ಕುಟುಂಬದ ಹೆಸರಿನಲ್ಲಿ ಕೈಗೊಳ್ಳಬಹುದು (ದಿನಕ್ಕೆ ಒಂದು ಕುಟುಂಬ), ಅಥವಾ ಶನಿವಾರದ ದೀಪ ಪ್ರಜ್ವಲನಕ್ಕೆ ದೀಪಗಳನ್ನು ಸಮರ್ಪಿಸಬಹುದು."
                   )}
                 </p>
                 <ul className="mt-3 space-y-2 text-sm text-muted">
                   <li className="flex gap-3">
-                    <span className="numeral text-ink shrink-0" style={{ minWidth: "5.4rem" }}>{t("Dec 2 – 8", "ಡಿಸೆಂಬರ್ 2 – 8")}</span>
+                    <span className="numeral text-ink shrink-0" style={{ minWidth: "7.2rem" }}>{t("Dec 4 – 8", "ಡಿಸೆಂಬರ್ 4 – 8")}</span>
                     <span>{t("Daily Karthika pooja · one family per day", "ಪ್ರತಿದಿನ ಕಾರ್ತಿಕ ಪೂಜೆ · ದಿನಕ್ಕೆ ಒಂದು ಕುಟುಂಬ")}</span>
                   </li>
                   <li className="flex gap-3">
-                    <span className="numeral text-ink shrink-0" style={{ minWidth: "5.4rem" }}>{t("Dec 4", "ಡಿಸೆಂಬರ್ 4")}</span>
-                    <span>{t("Karthika Deepotsava, evening · 11, 108 or 1,008 deepas", "ಕಾರ್ತಿಕ ದೀಪೋತ್ಸವ, ಸಂಜೆ · 11, 108 ಅಥವಾ 1,008 ದೀಪಗಳು")}</span>
+                    <span className="numeral text-ink shrink-0" style={{ minWidth: "7.2rem" }}>{t("Dec 5 · 6 PM", "ಡಿಸೆಂಬರ್ 5 · ಸಂಜೆ 6")}</span>
+                    <span>{t("Deepam lighting at Devatha Nivasam, Utsavam procession across the three temples, Utsava and Unjal seva, Mahamangalarathi, prasada and dinner", "ದೇವತಾ ನಿವಾಸದಲ್ಲಿ ದೀಪ ಪ್ರಜ್ವಲನ, ಮೂರು ದೇವಸ್ಥಾನಗಳ ಮೂಲಕ ಉತ್ಸವ ಮೆರವಣಿಗೆ, ಉತ್ಸವ ಮತ್ತು ಉಂಜಲ್ ಸೇವೆ, ಮಹಾಮಂಗಳಾರತಿ, ಪ್ರಸಾದ ಮತ್ತು ರಾತ್ರಿ ಭೋಜನ")}</span>
                   </li>
                   <li className="flex gap-3">
-                    <span className="numeral text-ink shrink-0" style={{ minWidth: "5.4rem" }}>{t("Dec 5", "ಡಿಸೆಂಬರ್ 5")}</span>
-                    <span>{t("Karthika Deepotsava, evening · 11, 108 or 1,008 deepas", "ಕಾರ್ತಿಕ ದೀಪೋತ್ಸವ, ಸಂಜೆ · 11, 108 ಅಥವಾ 1,008 ದೀಪಗಳು")}</span>
+                    <span className="numeral text-ink shrink-0" style={{ minWidth: "7.2rem" }}>{t("Dec 6 · 8:30 AM", "ಡಿಸೆಂಬರ್ 6 · ಬೆಳಿಗ್ಗೆ 8:30")}</span>
+                    <span>{t("Homa, Abhishekam and Thirupavada seva, followed by lunch", "ಹೋಮ, ಅಭಿಷೇಕ ಮತ್ತು ತಿರುಪಾವಡ ಸೇವೆ, ನಂತರ ಮಧ್ಯಾಹ್ನದ ಭೋಜನ")}</span>
                   </li>
                 </ul>
                 <div className="mt-4 flex gap-3 flex-wrap">
-                  <Link href="/sevas?pooja=karthika-masa-pooja#book" className="btn btn-primary">
-                    {t("Book a day's pooja →", "ಒಂದು ದಿನದ ಪೂಜೆ ಬುಕ್ ಮಾಡಿ →")}
+                  <Link href="/#invitation" className="btn btn-primary">
+                    {t("View invitation →", "ಆಹ್ವಾನ ಪತ್ರಿಕೆ ನೋಡಿ →")}
                   </Link>
-                  <Link href="/sevas?pooja=karthika-deepotsava-108#book" className="btn btn-secondary">
+                  <Link href="/sevas?pooja=karthika-deepa-seva-108#book" className="btn btn-secondary">
                     {t("Offer deepas →", "ದೀಪಗಳನ್ನು ಸಮರ್ಪಿಸಿ →")}
+                  </Link>
+                  <Link href="/sevas?pooja=karthika-masa-pooja#book" className="btn btn-secondary">
+                    {t("Book a day's pooja →", "ಒಂದು ದಿನದ ಪೂಜೆ ಬುಕ್ ಮಾಡಿ →")}
                   </Link>
                 </div>
               </div>

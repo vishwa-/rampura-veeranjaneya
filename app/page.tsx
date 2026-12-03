@@ -7,6 +7,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { NakshatraWheel } from "@/components/NakshatraWheel";
 import { DonationSection } from "@/components/DonationSection";
 import { PoojaCarousel } from "@/components/PoojaCarousel";
+import { KarthikaInvitation } from "@/components/KarthikaInvitation";
 
 export default function HomePage() {
   const { t } = useLanguage();
@@ -15,7 +16,7 @@ export default function HomePage() {
   useEffect(() => {
     // Shown only inside its window (IST), so an expired notice never flashes on load.
     const showFrom = Date.parse("2026-12-01T00:00:00+05:30");
-    const hideAfter = Date.parse("2026-12-09T00:00:00+05:30");
+    const hideAfter = Date.parse("2026-12-07T00:00:00+05:30");
     const now = Date.now();
     setShowAnnouncement(now >= showFrom && now < hideAfter);
   }, []);
@@ -25,7 +26,7 @@ export default function HomePage() {
       {/* Announcement Bar */}
       {showAnnouncement && (
         <Link
-          href="/sevas#book"
+          href="/#invitation"
           className="block bg-dark"
           style={{ textDecoration: "none" }}
         >
@@ -34,18 +35,18 @@ export default function HomePage() {
             style={{ padding: "11px clamp(1rem,5vw,4rem)" }}
           >
             <span className="font-kn" style={{ color: "var(--brass-300)", fontSize: 13 }}>
-              {t("Karthika Masa at Rampura", "ರಾಂಪುರದಲ್ಲಿ ಕಾರ್ತಿಕ ಮಾಸ")}
+              {t("Karthika Masa Pooja 2026", "ಕಾರ್ತಿಕ ಮಾಸ ಪೂಜೆ 2026")}
             </span>
             <span style={{ color: "var(--border-on-dark)" }}>·</span>
             <span style={{ fontFamily: "var(--font-serif)", fontSize: 14, color: "var(--cream-50)" }}>
               {t(
-                "Daily Karthika pooja, one family a day · Karthika Deepotsava, Dec 4 & 5",
-                "ಪ್ರತಿದಿನ ಕಾರ್ತಿಕ ಪೂಜೆ, ದಿನಕ್ಕೆ ಒಂದು ಕುಟುಂಬ · ಕಾರ್ತಿಕ ದೀಪೋತ್ಸವ, ಡಿಸೆಂಬರ್ 4 ಮತ್ತು 5"
+                "Sat 5 Dec, 6 PM · Sun 6 Dec, 8:30 AM · All devotees welcome",
+                "ಶನಿವಾರ ಡಿಸೆಂಬರ್ 5, ಸಂಜೆ 6 · ಭಾನುವಾರ ಡಿಸೆಂಬರ್ 6, ಬೆಳಿಗ್ಗೆ 8:30 · ಎಲ್ಲಾ ಭಕ್ತರಿಗೂ ಸ್ವಾಗತ"
               )}
             </span>
             <span style={{ color: "var(--border-on-dark)" }}>·</span>
             <span style={{ fontFamily: "var(--font-ui)", fontSize: 11, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--accent-primary)" }}>
-              {t("Book now →", "ಈಗ ಬುಕ್ ಮಾಡಿ →")}
+              {t("View invitation →", "ಆಹ್ವಾನ ಪತ್ರಿಕೆ ನೋಡಿ →")}
             </span>
           </div>
         </Link>
@@ -187,6 +188,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Karthika Masa Pooja invitation (Dec 5–6, 2026); retires itself after Dec 6 */}
+      <KarthikaInvitation />
 
       {/* Online Booking Evergreen Promo */}
       <section className="bg-dark text-dark-text border-t border-dark-line">
