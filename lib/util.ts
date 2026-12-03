@@ -57,8 +57,16 @@ export function formatRupees(paise: number): string {
   return (paise / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
 
+// The admin master password. There is deliberately no fallback: when
+// ADMIN_PASSWORD is unset, password login and admin session tokens are disabled.
+export function getAdminPassword(): string | null {
+  const password = process.env.ADMIN_PASSWORD;
+  return password && password.trim() ? password : null;
+}
+
 export function createAdminToken(): string {
-  const secret = process.env.ADMIN_PASSWORD || process.env.CRON_SECRET || "rampura@2026";
+  const secret = getAdminPassword();
+  if (!secret) throw new Error("ADMIN_PASSWORD is not configured");
   const timestamp = Date.now().toString();
   const signature = hmacSha256Hex(secret, `admin:${timestamp}`);
   return `${timestamp}.${signature}`;
@@ -72,7 +80,8 @@ export function verifyAdminToken(token: string): boolean {
   if (isNaN(time) || Date.now() - time > 14 * 86400000 || time > Date.now() + 60000) {
     return false;
   }
-  const secret = process.env.ADMIN_PASSWORD || process.env.CRON_SECRET || "rampura@2026";
+  const secret = getAdminPassword();
+  if (!secret) return false;
   const expected = hmacSha256Hex(secret, `admin:${timestamp}`);
   return timingSafeEqualHex(signature, expected);
 }
