@@ -62,10 +62,10 @@ export const PLACE_TEXT: Record<PillarPlace, [string, string]> = {
   outside: ["Outside the mandapam, on its own, in front of the entrance steps.", "ಮಂಟಪದ ಹೊರಗೆ, ಪ್ರವೇಶದ ಮೆಟ್ಟಿಲುಗಳ ಮುಂದೆ ಪ್ರತ್ಯೇಕವಾಗಿ ನಿಂತಿದೆ."],
   shrine: ["Inside the glass of the Sri Hayagreeva Swami shrine. View it from outside the glass.", "ಶ್ರೀ ಹಯಗ್ರೀವ ಸ್ವಾಮಿ ಸನ್ನಿಧಿಯ ಗಾಜಿನ ಒಳಗೆ. ಗಾಜಿನ ಹೊರಗಿನಿಂದ ದರ್ಶನ ಮಾಡಿ."],
   entrance: ["Right beside the entrance steps.", "ಪ್ರವೇಶದ ಮೆಟ್ಟಿಲುಗಳ ಪಕ್ಕದಲ್ಲೇ."],
-  sanctumSteps: ["Beside the steps that face the main sanctum, near the flagstaff.", "ಮುಖ್ಯ ಗರ್ಭಗುಡಿಯ ಎದುರಿನ ಮೆಟ್ಟಿಲುಗಳ ಪಕ್ಕ, ಧ್ವಜಸ್ತಂಭದ ಹತ್ತಿರ."],
+  sanctumSteps: ["Beside the steps that face Kubera Anjaneya, near the Dhwajastambha.", "ಕುಬೇರ ಆಂಜನೇಯ ಗರ್ಭಗುಡಿಯ ಎದುರಿನ ಮೆಟ್ಟಿಲುಗಳ ಪಕ್ಕ, ಧ್ವಜಸ್ತಂಭದ ಹತ್ತಿರ."],
   shrineFront: ["In front of the Sri Hayagreeva Swami shrine.", "ಶ್ರೀ ಹಯಗ್ರೀವ ಸ್ವಾಮಿ ಸನ್ನಿಧಿಯ ಮುಂಭಾಗದಲ್ಲಿ."],
   back: ["Along the back edge of the mandapam, behind the shrines.", "ಮಂಟಪದ ಹಿಂಭಾಗದಲ್ಲಿ, ಸನ್ನಿಧಿಗಳ ಹಿಂದೆ."],
-  side: ["Along the outer side of the main sanctum.", "ಮುಖ್ಯ ಗರ್ಭಗುಡಿಯ ಹೊರಬದಿಯಲ್ಲಿ."],
+  side: ["Along the outer side of the Kubera Anjaneya sanctum.", "ಕುಬೇರ ಆಂಜನೇಯ ಗರ್ಭಗುಡಿಯ ಹೊರಬದಿಯಲ್ಲಿ."],
   hall: ["On the outer edge of the mandapam.", "ಮಂಟಪದ ಹೊರ ಅಂಚಿನಲ್ಲಿ."],
 };
 

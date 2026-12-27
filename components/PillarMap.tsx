@@ -186,7 +186,7 @@ export const PillarMap: React.FC<Props> = ({ selected, view, rotation, isKn, onS
       )}
       {block({ x1: 286, y1: 497, x2: 652, y2: 726 }, 108, SANCTUM.h, STONE, "c")}
       {flat && <path d={d([pr(640, 582), pr(652, 582), pr(652, 642), pr(640, 642)])} fill={MAROON} />}
-      {label(469, 611, SANCTUM.h, isKn ? "ಮುಖ್ಯ ಗರ್ಭಗುಡಿ" : "Main sanctum")}
+      {label(469, 611, SANCTUM.h, isKn ? "ಕುಬೇರ ಆಂಜನೇಯ" : "Kubera Anjaneya")}
     </g>
   );
 
@@ -233,8 +233,8 @@ export const PillarMap: React.FC<Props> = ({ selected, view, rotation, isKn, onS
               <path d={`M${pr(FLAG.x, FLAG.y, 16).map((v) => v.toFixed(1)).join(" ")}L${t.map((v) => v.toFixed(1)).join(" ")}`} stroke={GOLD} strokeWidth={Math.max(3, 9 * sc)} strokeLinecap="round" />
               <path d={`M${n[0].toFixed(1)} ${n[1].toFixed(1)}h${(34 * sc).toFixed(1)}v${(20 * sc).toFixed(1)}h${(-34 * sc).toFixed(1)}z`} fill="#E0B95A" stroke={GOLD} />
             </>}
-        <text x={Math.max(34, Math.min(b[0], W - (flat ? 28 : 34))).toFixed(1)} y={(b[1] + (flat ? 21 : 26 * sc + 12)).toFixed(1)} textAnchor="middle" fontSize={11} fontWeight={600} fill="#6B655C" stroke="#FCFBF8" strokeWidth={3} paintOrder="stroke">
-          {isKn ? "ಧ್ವಜಸ್ತಂಭ" : "Flagstaff"}
+        <text x={Math.max(46, Math.min(b[0], W - (flat ? 44 : 48))).toFixed(1)} y={(b[1] + (flat ? 21 : 26 * sc + 12)).toFixed(1)} textAnchor="middle" fontSize={11} fontWeight={600} fill="#6B655C" stroke="#FCFBF8" strokeWidth={3} paintOrder="stroke">
+          {isKn ? "ಧ್ವಜಸ್ತಂಭ" : "Dhwajastambha"}
         </text>
       </g>
     );
