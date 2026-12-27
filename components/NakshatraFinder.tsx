@@ -1,0 +1,179 @@
+"use client";
+
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useLanguage } from "@/lib/context/LanguageContext";
+import { PillarMap } from "@/components/PillarMap";
+import { NAKSHATRA_PILLARS, NakshatraPillar, PLACE_TEXT, photoFor } from "@/lib/nakshatra-pillars";
+
+const HOME_ROTATION = 38;
+const STORE_KEY = "rmp_nakshatra";
+const norm = (r: number) => ((((r + 180) % 360) + 360) % 360) - 180;
+
+export const NakshatraFinder: React.FC = () => {
+  const { isKn, t } = useLanguage();
+  const [selected, setSelected] = useState<NakshatraPillar | null>(null);
+  const [view, setView] = useState<"flat" | "3d">("flat");
+  const [rotation, setRotation] = useState(HOME_ROTATION);
+  const mapRef = useRef<HTMLDivElement | null>(null);
+
+  // A shared link (?star=rohini) wins over the star remembered on this phone.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    let slug = q.get("star");
+    if (!slug) {
+      try { slug = localStorage.getItem(STORE_KEY); } catch { /* storage blocked */ }
+    }
+    const hit = NAKSHATRA_PILLARS.find((p) => p.slug === slug);
+    if (hit) setSelected(hit);
+    if (q.get("view") === "3d") setView("3d");
+  }, []);
+
+  const pick = useCallback((p: NakshatraPillar) => {
+    setSelected(p);
+    try { localStorage.setItem(STORE_KEY, p.slug); } catch { /* storage blocked */ }
+    window.history.replaceState(window.history.state, "", `/nakshatra?star=${p.slug}`);
+  }, []);
+  const rotate = useCallback((r: number) => setRotation(norm(r)), []);
+
+  const pickFromList = (p: NakshatraPillar) => {
+    pick(p);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    mapRef.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  };
+
+  const name = (p: NakshatraPillar) => (isKn ? p.kn : p.en);
+  const symbol = selected && (isKn ? selected.symbolKn : selected.symbolEn);
+  const photo = selected && photoFor(selected);
+  const share = selected
+    ? "https://wa.me/?text=" + encodeURIComponent(
+        t(`${selected.en} is pillar ${selected.n} at Sri Kshetra Rampura. See where it stands:`,
+          `ಶ್ರೀ ಕ್ಷೇತ್ರ ರಾಂಪುರದಲ್ಲಿ ${selected.kn} ನಕ್ಷತ್ರದ ಸ್ತಂಭ ಸಂಖ್ಯೆ ${selected.n}. ಎಲ್ಲಿದೆ ಎಂದು ನೋಡಿ:`) +
+        ` https://www.srikshetrarampura.in/nakshatra?star=${selected.slug}`)
+    : "";
+
+  const tab = (on: boolean): React.CSSProperties => ({
+    flex: 1, minHeight: 46, padding: "0 1rem", border: 0, borderRadius: 8, cursor: "pointer",
+    fontWeight: 700, fontSize: ".95rem", whiteSpace: "nowrap",
+    background: on ? "#7C1D24" : "transparent", color: on ? "#fff" : "var(--ink-700)",
+  });
+  const round: React.CSSProperties = {
+    width: 46, height: 46, borderRadius: 999, border: "1px solid var(--border-strong)",
+    background: "var(--surface-raised)", color: "var(--ink-900)", fontSize: 22, lineHeight: 1, cursor: "pointer", flex: "none",
+  };
+
+  return (
+    <>
+      <section className="border-b border-line">
+        <div className="wrap pt-12 sm:pt-16 pb-8 max-w-3xl mx-auto text-center">
+          <div className="eyebrow">{t("The 27 Nakshatra Pillars", "27 ನಕ್ಷತ್ರ ಸ್ತಂಭಗಳು")}</div>
+          <h1 className="display text-4xl sm:text-5xl mt-4">{t("Find your pillar.", "ನಿಮ್ಮ ಸ್ತಂಭವನ್ನು ಹುಡುಕಿ.")}</h1>
+          <p className="mt-4 text-lg text-muted leading-relaxed">
+            {t("Choose your birth star to see where its pillar stands in the temple.",
+              "ನಿಮ್ಮ ಜನ್ಮ ನಕ್ಷತ್ರವನ್ನು ಆರಿಸಿ, ಅದರ ಸ್ತಂಭ ದೇವಸ್ಥಾನದಲ್ಲಿ ಎಲ್ಲಿದೆ ಎಂದು ನೋಡಿ.")}
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-surface border-b border-line">
+        <div className="wrap py-8 sm:py-12">
+          <div ref={mapRef} className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start" style={{ scrollMarginTop: "5.5rem" }}>
+            <div className="lg:col-span-2 min-w-0">
+              <div className="flex flex-col sm:flex-row gap-3 mb-4">
+                <label className="block flex-1 min-w-0">
+                  <span className="sr-only">{t("Your nakshatra", "ನಿಮ್ಮ ನಕ್ಷತ್ರ")}</span>
+                  <select
+                    className="field"
+                    style={{ minHeight: 54, fontSize: "1.05rem", fontWeight: 600 }}
+                    value={selected?.slug || ""}
+                    onChange={(e) => { const p = NAKSHATRA_PILLARS.find((q) => q.slug === e.target.value); if (p) pick(p); }}
+                  >
+                    <option value="" disabled>{t("Choose your nakshatra", "ನಿಮ್ಮ ನಕ್ಷತ್ರ ಆರಿಸಿ")}</option>
+                    {NAKSHATRA_PILLARS.map((p) => (
+                      <option key={p.n} value={p.slug}>{isKn ? `${p.kn} · ${p.en}` : `${p.en} · ${p.kn}`}</option>
+                    ))}
+                  </select>
+                </label>
+                <div role="group" aria-label={t("Map view", "ನಕ್ಷೆಯ ನೋಟ")} className="flex gap-1" style={{ background: "var(--surface-sunken)", borderRadius: 11, padding: 4 }}>
+                  <button type="button" aria-pressed={view === "flat"} style={tab(view === "flat")} onClick={() => setView("flat")}>{t("Flat map", "ನಕ್ಷೆ")}</button>
+                  <button type="button" aria-pressed={view === "3d"} style={tab(view === "3d")} onClick={() => setView("3d")}>{t("3D view", "3D ನೋಟ")}</button>
+                </div>
+              </div>
+
+              <div className="border border-line" style={{ background: "var(--surface-raised)", borderRadius: "var(--radius-md)", overflow: "hidden" }}>
+                <PillarMap selected={selected} view={view} rotation={rotation} isKn={isKn} onSelect={pick} onRotate={rotate} />
+                <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-line" style={{ minHeight: 72 }}>
+                  <p className="text-sm text-muted" style={{ lineHeight: 1.45 }}>
+                    <span aria-hidden="true" style={{ display: "inline-block", width: 11, height: 11, borderRadius: 99, border: "3px solid var(--accent-primary)", background: "#fff", marginRight: 7, verticalAlign: "-1px" }} />
+                    {view === "3d"
+                      ? t("Entrance steps. Drag sideways to turn.", "ಪ್ರವೇಶದ ಮೆಟ್ಟಿಲು. ತಿರುಗಿಸಲು ಪಕ್ಕಕ್ಕೆ ಎಳೆಯಿರಿ.")
+                      : t("Entrance steps. Tap any pillar.", "ಪ್ರವೇಶದ ಮೆಟ್ಟಿಲು. ಯಾವುದೇ ಸ್ತಂಭ ಒತ್ತಿ.")}
+                  </p>
+                  {view === "3d" && (
+                    <div className="flex gap-2">
+                      <button type="button" style={round} aria-label={t("Turn left", "ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ")} onClick={() => rotate(rotation + 30)}>↺</button>
+                      <button type="button" style={round} aria-label={t("Turn right", "ಬಲಕ್ಕೆ ತಿರುಗಿಸಿ")} onClick={() => rotate(rotation - 30)}>↻</button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div aria-live="polite" className="border border-line bg-bg min-w-0" style={{ borderRadius: "var(--radius-md)", overflow: "hidden" }}>
+              {selected ? (
+                <>
+                  {photo ? (
+                    <img key={photo} src={photo} width={520} height={520} alt={t(`Carving on the ${selected.en} pillar`, `${selected.kn} ಸ್ತಂಭದ ಕೆತ್ತನೆ`)} className="w-full object-cover" style={{ aspectRatio: "4 / 3" }} />
+                  ) : (
+                    <div className="flex items-center justify-center text-muted text-sm" style={{ aspectRatio: "16 / 7", background: "var(--surface-sunken)" }}>{t("Photo coming soon", "ಚಿತ್ರ ಶೀಘ್ರದಲ್ಲೇ")}</div>
+                  )}
+                  <div className="p-6">
+                    <div className="eyebrow">{t(`Pillar ${selected.n} of 27`, `ಸ್ತಂಭ ${selected.n} / 27`)}</div>
+                    <h2 className="display text-3xl mt-2">{name(selected)}</h2>
+                    <div className={isKn ? "text-muted" : "text-muted font-kn"}>{isKn ? selected.en : selected.kn}</div>
+                    <dl className="mt-4 space-y-3 text-base">
+                      <div><dt className="text-sm text-muted">{t("Where it stands", "ಎಲ್ಲಿದೆ")}</dt><dd className="text-ink">{t(...PLACE_TEXT[selected.place])}</dd></div>
+                      {symbol && <div><dt className="text-sm text-muted">{t("Symbol", "ಚಿಹ್ನೆ")}</dt><dd className="text-ink">{symbol}</dd></div>}
+                    </dl>
+                    <div className="mt-6 flex flex-col gap-3">
+                      <Link href="/sevas#nakshatra" className="btn btn-primary" style={{ minHeight: 48, whiteSpace: "normal", textAlign: "center" }}>{t("Nakshatra Dosha Parihara", "ನಕ್ಷತ್ರ ದೋಷ ಪರಿಹಾರ")}</Link>
+                      <a href={share} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ minHeight: 48 }}>{t("Share on WhatsApp", "ವಾಟ್ಸ್‌ಆ್ಯಪ್‌ನಲ್ಲಿ ಹಂಚಿ")}</a>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="p-6">
+                  <h2 className="display text-2xl">{t("Which is your star?", "ನಿಮ್ಮ ನಕ್ಷತ್ರ ಯಾವುದು?")}</h2>
+                  <p className="mt-3 text-muted leading-relaxed">{t("Choose it from the list, or tap a pillar on the map.", "ಪಟ್ಟಿಯಿಂದ ಆರಿಸಿ, ಅಥವಾ ನಕ್ಷೆಯಲ್ಲಿ ಒಂದು ಸ್ತಂಭವನ್ನು ಒತ್ತಿ.")}</p>
+                </div>
+              )}
+              <p className="px-6 pb-6 text-sm text-muted">
+                {t("Not sure of your star? Ask the priest: ", "ನಕ್ಷತ್ರ ಗೊತ್ತಿಲ್ಲವೇ? ಅರ್ಚಕರನ್ನು ಕೇಳಿ: ")}
+                <a href="tel:+919901883375" style={{ whiteSpace: "nowrap", color: "var(--accent-deep, #B83C18)", fontWeight: 600, textDecoration: "underline" }}>+91 99018 83375</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-bg">
+        <div className="wrap py-12 sm:py-16">
+          <h2 className="display text-2xl sm:text-3xl text-center">{t("All 27 pillars", "ಎಲ್ಲಾ 27 ಸ್ತಂಭಗಳು")}</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-8">
+            {NAKSHATRA_PILLARS.map((p) => {
+              const on = selected?.n === p.n;
+              return (
+                <button key={p.n} type="button" aria-pressed={on} onClick={() => pickFromList(p)}
+                  className="flex items-center gap-3 text-left border px-3 py-3 min-w-0"
+                  style={{ borderRadius: "var(--radius-sm)", minHeight: 60, background: on ? "#7C1D24" : "var(--surface-raised)", borderColor: on ? "#7C1D24" : "var(--border-hairline)", color: on ? "#fff" : "var(--ink-900)", cursor: "pointer" }}>
+                  <span className="numeral text-xl shrink-0" style={{ color: on ? "#fff" : "var(--accent-primary)", minWidth: 24 }}>{p.n}</span>
+                  <span className="min-w-0" style={{ fontWeight: 600, lineHeight: 1.3, overflowWrap: "anywhere" }}>{name(p)}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
