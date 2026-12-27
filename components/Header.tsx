@@ -34,6 +34,7 @@ const NAV_GROUPS: NavGroup[] = [
       { href: "/mantra", label: "Rama Mantra", kn: "ರಾಮ ಮಂತ್ರ" },
     ],
   },
+  { href: "/nakshatra", label: "Nakshatra Map", kn: "ನಕ್ಷತ್ರ ನಕ್ಷೆ" },
   { href: "/sevas", label: "Sevas & Booking", kn: "ಸೇವೆ ಮತ್ತು ಬುಕಿಂಗ್" },
   { href: "/donate", label: "Donation - corpus fund", kn: "ದೇಣಿಗೆ - ಕಾರ್ಪಸ್ ಫಂಡ್" },
   { href: "/events", label: "Events", kn: "ಉತ್ಸವಗಳು" },
@@ -64,11 +65,11 @@ export const Header: React.FC = () => {
 
   return (
     <header className={`site-header ${scrolled ? "scrolled" : ""}`} id="siteHeader">
-      <div className="wrap flex items-center justify-between gap-6" style={{ paddingTop: 14, paddingBottom: 14 }}>
-        <Link href="/" className="flex items-center gap-3 shrink-0">
+      <div className="wrap flex items-center justify-between gap-2 sm:gap-6" style={{ paddingTop: 14, paddingBottom: 14 }}>
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 shrink-0">
           <img src="/assets/brand/tilak-mark.svg" alt="" style={{ width: 30 }} />
           <span className="flex flex-col leading-none">
-            <span style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: 19, color: "var(--ink-900)", letterSpacing: ".01em" }}>
+            <span style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(14px, 4.9vw, 19px)", color: "var(--ink-900)", letterSpacing: ".01em" }}>
               {t("Kubera Anjaneyaswamy", "ಕುಬೇರ ಆಂಜನೇಯಸ್ವಾಮಿ")}
             </span>
             <span style={{ fontFamily: "var(--font-ui)", fontSize: 9, letterSpacing: ".24em", textTransform: "uppercase", color: "var(--accent-primary)", marginTop: 3 }}>
@@ -78,7 +79,7 @@ export const Header: React.FC = () => {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
+        <nav className="hidden xl:flex items-center" aria-label="Primary">
           {NAV_GROUPS.map((g, idx) => {
             if (!g.items) {
               const active = isActive(g.href);
@@ -86,7 +87,7 @@ export const Header: React.FC = () => {
                 <Link
                   key={idx}
                   href={g.href!}
-                  className={`nav-link px-3 py-2 rounded ${active ? "active" : ""}`}
+                  className={`nav-link px-2 py-2 rounded ${active ? "active" : ""}`}
                 >
                   {t(g.label!, g.kn)}
                 </Link>
@@ -105,7 +106,7 @@ export const Header: React.FC = () => {
               >
                 <button
                   type="button"
-                  className={`nav-link nav-drop-btn px-3 py-2 rounded ${inGroup ? "active" : ""}`}
+                  className={`nav-link nav-drop-btn px-2 py-2 rounded ${inGroup ? "active" : ""}`}
                   onClick={() => setActiveDropdown(isOpen ? null : g.label!)}
                   aria-haspopup="true"
                   aria-expanded={isOpen}
@@ -152,7 +153,7 @@ export const Header: React.FC = () => {
         </nav>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0 xl:hidden">
           <button
             type="button"
             className="lang-toggle"
@@ -164,7 +165,7 @@ export const Header: React.FC = () => {
           </button>
           <button
             id="menuBtn"
-            className="p-2 -mr-2"
+            className="p-2 -mr-2 shrink-0"
             style={{ color: "var(--ink-900)" }}
             aria-label="Open menu"
             aria-expanded={mobileOpen}
@@ -178,7 +179,7 @@ export const Header: React.FC = () => {
       </div>
 
       {/* Mobile Drawer */}
-      <div id="mobileMenu" className={`mobile-menu lg:hidden ${mobileOpen ? "open" : ""}`} style={{ background: "var(--surface-page)" }}>
+      <div id="mobileMenu" className={`mobile-menu xl:hidden ${mobileOpen ? "open" : ""}`} style={{ background: "var(--surface-page)" }}>
         <nav className="wrap" style={{ paddingTop: ".5rem", paddingBottom: ".5rem" }} aria-label="Mobile">
           {NAV_GROUPS.map((g, idx) => {
             if (!g.items) {
