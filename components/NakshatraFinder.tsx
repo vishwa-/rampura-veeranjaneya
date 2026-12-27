@@ -7,14 +7,20 @@ import { PillarMap } from "@/components/PillarMap";
 import { NAKSHATRA_PILLARS, NakshatraPillar, PLACE_TEXT, photoFor } from "@/lib/nakshatra-pillars";
 
 const HOME_ROTATION = 38;
+const HOME_PITCH = 57;
 const STORE_KEY = "rmp_nakshatra";
 const norm = (r: number) => ((((r + 180) % 360) + 360) % 360) - 180;
+const clampPitch = (p: number) => Math.min(80, Math.max(25, p));
 
 export const NakshatraFinder: React.FC = () => {
   const { isKn, t } = useLanguage();
   const [selected, setSelected] = useState<NakshatraPillar | null>(null);
   const [view, setView] = useState<"flat" | "3d">("flat");
   const [rotation, setRotation] = useState(HOME_ROTATION);
+  const [pitch, setPitch] = useState(HOME_PITCH);
+  const rotRef = useRef(HOME_ROTATION);
+  const pitchRef = useRef(HOME_PITCH);
+  const animRef = useRef<number>(0);
   const mapRef = useRef<HTMLDivElement | null>(null);
   const comboRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -74,7 +80,55 @@ export const NakshatraFinder: React.FC = () => {
     document.addEventListener("mousedown", onMouseDown);
     return () => document.removeEventListener("mousedown", onMouseDown);
   }, []);
-  const rotate = useCallback((r: number) => setRotation(norm(r)), []);
+  const rotate = useCallback((r: number) => {
+    if (animRef.current) { cancelAnimationFrame(animRef.current); animRef.current = 0; }
+    const next = norm(r);
+    rotRef.current = next;
+    setRotation(next);
+  }, []);
+
+  const tilt = useCallback((p: number) => {
+    if (animRef.current) { cancelAnimationFrame(animRef.current); animRef.current = 0; }
+    const next = clampPitch(p);
+    pitchRef.current = next;
+    setPitch(next);
+  }, []);
+
+  const animateOrbit = useCallback((targetRot: number, targetPitch: number) => {
+    if (animRef.current) cancelAnimationFrame(animRef.current);
+    const goalRot = norm(targetRot);
+    const goalPitch = clampPitch(targetPitch);
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      rotRef.current = goalRot;
+      pitchRef.current = goalPitch;
+      setRotation(goalRot);
+      setPitch(goalPitch);
+      return;
+    }
+    const startRot = rotRef.current;
+    const deltaRot = norm(goalRot - startRot);
+    const startPitch = pitchRef.current;
+    const deltaPitch = goalPitch - startPitch;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const u = Math.min(1, Math.max(0, (now - t0) / 280));
+      const e = u * u * (3 - 2 * u);
+      const r = norm(startRot + deltaRot * e);
+      const p = startPitch + deltaPitch * e;
+      rotRef.current = r;
+      pitchRef.current = p;
+      setRotation(r);
+      setPitch(p);
+      if (u < 1) {
+        animRef.current = requestAnimationFrame(step);
+      } else {
+        animRef.current = 0;
+      }
+    };
+    animRef.current = requestAnimationFrame(step);
+  }, []);
+
+  useEffect(() => () => { if (animRef.current) cancelAnimationFrame(animRef.current); }, []);
 
   const pickFromList = (p: NakshatraPillar) => {
     pick(p);
@@ -283,18 +337,36 @@ export const NakshatraFinder: React.FC = () => {
               </div>
 
               <div className="border border-line" style={{ background: "var(--surface-raised)", borderRadius: "var(--radius-md)", overflow: "hidden" }}>
-                <PillarMap selected={selected} view={view} rotation={rotation} isKn={isKn} onSelect={pick} onRotate={rotate} />
+                <PillarMap selected={selected} view={view} rotation={rotation} pitch={pitch} isKn={isKn} onSelect={pick} onRotate={rotate} onPitch={tilt} />
                 <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-line" style={{ minHeight: 72 }}>
                   <p className="text-sm text-muted" style={{ lineHeight: 1.45 }}>
                     <span aria-hidden="true" style={{ display: "inline-block", width: 11, height: 11, borderRadius: 99, border: "3px solid var(--accent-primary)", background: "#fff", marginRight: 7, verticalAlign: "-1px" }} />
                     {view === "3d"
-                      ? t("Entrance steps. Drag sideways to turn.", "ಪ್ರವೇಶದ ಮೆಟ್ಟಿಲು. ತಿರುಗಿಸಲು ಪಕ್ಕಕ್ಕೆ ಎಳೆಯಿರಿ.")
+                      ? t("Entrance steps. Drag to rotate & tilt.", "ಪ್ರವೇಶದ ಮೆಟ್ಟಿಲು. ತಿರುಗಿಸಲು ಮತ್ತು ಓರೆಯಾಗಿಸಲು ಎಳೆಯಿರಿ.")
                       : t("Entrance steps. Tap any pillar.", "ಪ್ರವೇಶದ ಮೆಟ್ಟಿಲು. ಯಾವುದೇ ಸ್ತಂಭ ಒತ್ತಿ.")}
                   </p>
                   {view === "3d" && (
-                    <div className="flex gap-2">
-                      <button type="button" style={round} aria-label={t("Turn left", "ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ")} onClick={() => rotate(rotation + 30)}>↺</button>
-                      <button type="button" style={round} aria-label={t("Turn right", "ಬಲಕ್ಕೆ ತಿರುಗಿಸಿ")} onClick={() => rotate(rotation - 30)}>↻</button>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {(Math.abs(rotation - HOME_ROTATION) > 0.5 || Math.abs(pitch - HOME_PITCH) > 0.5) && (
+                        <button
+                          type="button"
+                          onClick={() => animateOrbit(HOME_ROTATION, HOME_PITCH)}
+                          aria-label={t("Reset 3D view", "3D ನೋಟ ಮರುಹೊಂದಿಸಿ")}
+                          className="px-3 text-xs font-semibold"
+                          style={{
+                            height: 46,
+                            borderRadius: 999,
+                            border: "1px solid var(--border-strong)",
+                            background: "var(--surface-raised)",
+                            color: "var(--ink-900)",
+                            cursor: "pointer",
+                          }}
+                        >
+                          {t("Reset", "ಮರುಹೊಂದಿಸಿ")}
+                        </button>
+                      )}
+                      <button type="button" style={round} aria-label={t("Turn left", "ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ")} onClick={() => animateOrbit(rotation + 30, pitch)}>↺</button>
+                      <button type="button" style={round} aria-label={t("Turn right", "ಬಲಕ್ಕೆ ತಿರುಗಿಸಿ")} onClick={() => animateOrbit(rotation - 30, pitch)}>↻</button>
                     </div>
                   )}
                 </div>

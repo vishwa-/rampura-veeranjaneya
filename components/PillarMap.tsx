@@ -12,9 +12,11 @@ interface Props {
   selected: NakshatraPillar | null;
   view: "flat" | "3d";
   rotation: number;
+  pitch?: number;
   isKn: boolean;
   onSelect: (p: NakshatraPillar) => void;
   onRotate: (deg: number) => void;
+  onPitch?: (deg: number) => void;
 }
 
 const CX = 650, CY = 436;
@@ -35,12 +37,13 @@ type Rect = { x1: number; y1: number; x2: number; y2: number };
 
 const d = (pts: P2[]) => "M" + pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("L") + "Z";
 
-export const PillarMap: React.FC<Props> = ({ selected, view, rotation, isKn, onSelect, onRotate }) => {
+export const PillarMap: React.FC<Props> = ({ selected, view, rotation, pitch: pitchDeg = 57, isKn, onSelect, onRotate, onPitch }) => {
   const box = useRef<HTMLDivElement | null>(null);
   const [W, setW] = useState(680);
   const [k, setK] = useState(0); // 0 = flat plan, 1 = 3D
+  const [dragging, setDragging] = useState(false);
   const kRef = useRef(0);
-  const drag = useRef<{ x: number; y: number; rot: number; moved: boolean } | null>(null);
+  const drag = useRef<{ x: number; y: number; rot: number; pitch: number; moved: boolean } | null>(null);
 
   useEffect(() => {
     const el = box.current;
@@ -79,7 +82,7 @@ export const PillarMap: React.FC<Props> = ({ selected, view, rotation, isKn, onS
   const scene = useMemo(() => {
     const a = (rotation * Math.PI / 180) * k;
     const c = Math.cos(a), s = Math.sin(a);
-    const pitch = (90 - 57 * k) * Math.PI / 180;
+    const pitch = (90 - pitchDeg * k) * Math.PI / 180;
     const sp = Math.sin(pitch), cp = k === 0 ? 0 : Math.cos(pitch);
     const raw = (x: number, y: number, z = 0): P2 => {
       const dx = x - CX, dy = y - CY;
@@ -107,7 +110,7 @@ export const PillarMap: React.FC<Props> = ({ selected, view, rotation, isKn, onS
       return v > 0;
     };
     return { c, s, sc, pr, behind, tilt: sp };
-  }, [W, H, k, rotation, small]);
+  }, [W, H, k, rotation, pitchDeg, small]);
 
   const { c, s, sc, pr, behind, tilt } = scene;
   const flat = k === 0;
@@ -302,19 +305,65 @@ export const PillarMap: React.FC<Props> = ({ selected, view, rotation, isKn, onS
     <div
       ref={box}
       data-testid="pillar-map"
-      style={{ width: "100%", height: H, overflow: "hidden", touchAction: view === "3d" ? "pan-y pinch-zoom" : "auto", cursor: view === "3d" ? "grab" : "pointer", userSelect: "none", WebkitUserSelect: "none" }}
-      onPointerDown={(e) => { if (e.isPrimary) drag.current = { x: e.clientX, y: e.clientY, rot: rotation, moved: false }; }}
+      tabIndex={view === "3d" ? 0 : undefined}
+      style={{
+        width: "100%",
+        height: H,
+        overflow: "hidden",
+        touchAction: view === "3d" ? "pan-y pinch-zoom" : "auto",
+        cursor: view === "3d" ? (dragging ? "grabbing" : "grab") : "pointer",
+        userSelect: "none",
+        WebkitUserSelect: "none",
+        outline: "none",
+      }}
+      onKeyDown={(e) => {
+        if (view !== "3d") return;
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          onRotate(rotation + 15);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          onRotate(rotation - 15);
+        } else if (e.key === "ArrowUp" && onPitch) {
+          e.preventDefault();
+          onPitch(Math.min(80, Math.max(25, pitchDeg - 6)));
+        } else if (e.key === "ArrowDown" && onPitch) {
+          e.preventDefault();
+          onPitch(Math.min(80, Math.max(25, pitchDeg + 6)));
+        }
+      }}
+      onPointerDown={(e) => {
+        if (e.isPrimary) {
+          drag.current = { x: e.clientX, y: e.clientY, rot: rotation, pitch: pitchDeg, moved: false };
+        }
+      }}
       onPointerMove={(e) => {
         const g = drag.current;
         if (!g || !e.isPrimary) return;
         if (!g.moved && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 7) {
           g.moved = true;
-          if (view === "3d") e.currentTarget.setPointerCapture(e.pointerId);
+          if (view === "3d") {
+            setDragging(true);
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }
         }
-        if (g.moved && view === "3d") onRotate(g.rot - (e.clientX - g.x) * (small ? 0.5 : 0.35));
+        if (g.moved && view === "3d") {
+          onRotate(g.rot - (e.clientX - g.x) * (small ? 0.5 : 0.35));
+          if (onPitch && e.pointerType !== "touch") {
+            onPitch(Math.min(80, Math.max(25, g.pitch + (e.clientY - g.y) * 0.25)));
+          }
+        }
       }}
-      onPointerUp={(e) => { const g = drag.current; drag.current = null; if (g && !g.moved) pickAt(e.clientX, e.clientY); }}
-      onPointerCancel={() => { drag.current = null; }}
+      onPointerUp={(e) => {
+        const g = drag.current;
+        drag.current = null;
+        setDragging(false);
+        if (g && !g.moved) pickAt(e.clientX, e.clientY);
+      }}
+      onPointerCancel={() => {
+        drag.current = null;
+        setDragging(false);
+      }}
     >
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" style={{ display: "block", fontFamily: isKn ? "var(--font-kn)" : "var(--font-ui)" }}
         aria-label={selected
