@@ -53,14 +53,14 @@ export const NakshatraFinder: React.FC = () => {
   );
 
   const filteredPillars = useMemo(() => {
-    const q = isTyping ? query.trim().toLowerCase() : "";
+    const trimmed = isTyping ? query.trim() : "";
+    const q = trimmed.toLowerCase();
     if (!q) return sortedPillars;
     return sortedPillars.filter(
       (p) =>
-        p.en.toLowerCase().includes(q) ||
-        p.kn.includes(query.trim()) ||
-        p.slug.includes(q) ||
-        String(p.n) === q
+        p.en.toLowerCase().startsWith(q) ||
+        p.kn.startsWith(trimmed) ||
+        String(p.n).startsWith(q)
     );
   }, [sortedPillars, isTyping, query]);
 
