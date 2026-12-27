@@ -253,7 +253,7 @@ export default function HomePage() {
       {/* Nakshatra pillar finder */}
       <section className="bg-surface border-b border-line" id="nakshatra-map">
         <div className="wrap py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <div className="min-w-0">
+          <ScrollReveal className="min-w-0">
             <div className="eyebrow">{t("Nakshatra Map", "ನಕ್ಷತ್ರ ನಕ್ಷೆ")}</div>
             <h2
               className="display text-3xl sm:text-5xl mt-5"
@@ -278,9 +278,13 @@ export default function HomePage() {
                 {t("See it in 3D", "3Dಯಲ್ಲಿ ನೋಡಿ")}
               </Link>
             </div>
-          </div>
-          <div className="min-w-0">
-            <Link href="/nakshatra?view=3d" className="block border border-line bg-bg" style={{ borderRadius: "var(--radius-lg)", overflow: "hidden" }}>
+          </ScrollReveal>
+          <ScrollReveal delay={100} className="min-w-0">
+            <Link
+              href="/nakshatra?view=3d"
+              className="block border border-line bg-bg transition-shadow hover:shadow-md"
+              style={{ borderRadius: "var(--radius-lg)", overflow: "hidden" }}
+            >
               <img
                 src="/assets/nakshatra/temple-3d.svg"
                 alt={t("3D drawing of the temple with its nakshatra pillars", "ನಕ್ಷತ್ರ ಸ್ತಂಭಗಳಿರುವ ದೇವಸ್ಥಾನದ 3D ಚಿತ್ರ")}
@@ -290,7 +294,7 @@ export default function HomePage() {
                 loading="lazy"
               />
             </Link>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 

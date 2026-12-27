@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/lib/context/LanguageContext";
@@ -35,25 +35,51 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   { href: "/nakshatra", label: "Nakshatra Map", kn: "ನಕ್ಷತ್ರ ನಕ್ಷೆ" },
-  { href: "/sevas", label: "Sevas & Booking", kn: "ಸೇವೆ ಮತ್ತು ಬುಕಿಂಗ್" },
-  { href: "/donate", label: "Donation - corpus fund", kn: "ದೇಣಿಗೆ - ಕಾರ್ಪಸ್ ಫಂಡ್" },
+  { href: "/sevas", label: "Sevas", kn: "ಸೇವೆಗಳು" },
+  { href: "/donate", label: "Donate", kn: "ದೇಣಿಗೆ" },
   { href: "/events", label: "Events", kn: "ಉತ್ಸವಗಳು" },
-  { href: "/gallery", label: "Gallery", kn: "ಚಿತ್ರ ಮಾಲಿಕೆ" },
+  { href: "/gallery", label: "Gallery", kn: "ಚಿತ್ರಗಳು" },
   { href: "/visit", label: "Visit", kn: "ಭೇಟಿ" },
 ];
 
 export const Header: React.FC = () => {
   const pathname = usePathname();
-  const { lang, toggleLang, isKn, t } = useLanguage();
+  const { toggleLang, isKn, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setActiveDropdown(null);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveDropdown(null);
+        setMobileOpen(false);
+      }
+    };
+    const onMouseDown = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setActiveDropdown(null);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onMouseDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onMouseDown);
+    };
   }, []);
 
   const isActive = (href?: string) => {
@@ -64,22 +90,22 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className={`site-header ${scrolled ? "scrolled" : ""}`} id="siteHeader">
-      <div className="wrap flex items-center justify-between gap-2 sm:gap-6" style={{ paddingTop: 14, paddingBottom: 14 }}>
-        <Link href="/" className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <img src="/assets/brand/tilak-mark.svg" alt="" style={{ width: 30 }} />
+    <header ref={headerRef} className={`site-header ${scrolled ? "scrolled" : ""}`} id="siteHeader">
+      <div className="wrap flex items-center justify-between gap-3 sm:gap-5" style={{ paddingTop: 12, paddingBottom: 12 }}>
+        <Link href="/" className="flex items-center gap-2.5 shrink-0 min-w-0">
+          <img src="/assets/brand/tilak-mark.svg" alt="" style={{ width: 28, flexShrink: 0 }} />
           <span className="flex flex-col leading-none">
-            <span style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(14px, 4.9vw, 19px)", color: "var(--ink-900)", letterSpacing: ".01em" }}>
+            <span style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(14px, 4.2vw, 18.5px)", color: "var(--ink-900)", letterSpacing: ".01em" }}>
               {t("Kubera Anjaneyaswamy", "ಕುಬೇರ ಆಂಜನೇಯಸ್ವಾಮಿ")}
             </span>
-            <span style={{ fontFamily: "var(--font-ui)", fontSize: 9, letterSpacing: ".24em", textTransform: "uppercase", color: "var(--accent-primary)", marginTop: 3 }}>
+            <span style={{ fontFamily: "var(--font-ui)", fontSize: 9, letterSpacing: ".22em", textTransform: "uppercase", color: "var(--accent-primary)", marginTop: 3 }}>
               {t("Sri Kshetra Rampura", "ಶ್ರೀ ಕ್ಷೇತ್ರ ರಾಂಪುರ")}
             </span>
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden xl:flex items-center" aria-label="Primary">
+        <nav className="hidden xl:flex items-center gap-0.5" aria-label="Primary">
           {NAV_GROUPS.map((g, idx) => {
             if (!g.items) {
               const active = isActive(g.href);
@@ -87,7 +113,7 @@ export const Header: React.FC = () => {
                 <Link
                   key={idx}
                   href={g.href!}
-                  className={`nav-link px-2 py-2 rounded ${active ? "active" : ""}`}
+                  className={`nav-link px-2.5 py-1.5 ${active ? "active" : ""}`}
                 >
                   {t(g.label!, g.kn)}
                 </Link>
@@ -106,7 +132,7 @@ export const Header: React.FC = () => {
               >
                 <button
                   type="button"
-                  className={`nav-link nav-drop-btn px-2 py-2 rounded ${inGroup ? "active" : ""}`}
+                  className={`nav-link nav-drop-btn px-2.5 py-1.5 ${inGroup ? "active" : ""}`}
                   onClick={() => setActiveDropdown(isOpen ? null : g.label!)}
                   aria-haspopup="true"
                   aria-expanded={isOpen}
@@ -121,6 +147,7 @@ export const Header: React.FC = () => {
                     <Link
                       key={lIdx}
                       href={l.href}
+                      onClick={() => setActiveDropdown(null)}
                       className={`nav-drop-link ${isActive(l.href) ? "active" : ""}`}
                     >
                       {t(l.label, l.kn)}
@@ -131,29 +158,30 @@ export const Header: React.FC = () => {
             );
           })}
 
-          <a
-            href={SITE.mapDir}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-            style={{ marginLeft: 10, padding: ".55rem 1.1rem", fontSize: ".8rem" }}
-          >
-            {t("Directions", "ದಾರಿ")}
-          </a>
+          <div className="flex items-center gap-2 ml-2.5 pl-2.5 shrink-0" style={{ borderLeft: "1px solid var(--border-hairline)" }}>
+            <a
+              href={SITE.mapDir}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+              style={{ padding: ".5rem 1rem", fontSize: ".78rem" }}
+            >
+              {t("Directions", "ದಾರಿ")}
+            </a>
 
-          <button
-            type="button"
-            className="lang-toggle"
-            onClick={toggleLang}
-            aria-label="Switch language"
-            style={{ marginLeft: 10 }}
-          >
-            {isKn ? "English" : "ಕನ್ನಡ"}
-          </button>
+            <button
+              type="button"
+              className="lang-toggle"
+              onClick={toggleLang}
+              aria-label="Switch language"
+            >
+              {isKn ? "English" : "ಕನ್ನಡ"}
+            </button>
+          </div>
         </nav>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-1 sm:gap-2 shrink-0 xl:hidden">
+        <div className="flex items-center gap-1.5 shrink-0 xl:hidden">
           <button
             type="button"
             className="lang-toggle"
@@ -167,20 +195,26 @@ export const Header: React.FC = () => {
             id="menuBtn"
             className="p-2 -mr-2 shrink-0"
             style={{ color: "var(--ink-900)" }}
-            aria-label="Open menu"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(!mobileOpen)}
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-              <path d="M3 6h18M3 12h18M3 18h18" />
-            </svg>
+            {mobileOpen ? (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+            )}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       <div id="mobileMenu" className={`mobile-menu xl:hidden ${mobileOpen ? "open" : ""}`} style={{ background: "var(--surface-page)" }}>
-        <nav className="wrap" style={{ paddingTop: ".5rem", paddingBottom: ".5rem" }} aria-label="Mobile">
+        <nav className="wrap" style={{ paddingTop: ".5rem", paddingBottom: "1rem" }} aria-label="Mobile">
           {NAV_GROUPS.map((g, idx) => {
             if (!g.items) {
               const active = isActive(g.href);
@@ -193,7 +227,7 @@ export const Header: React.FC = () => {
                   style={{
                     borderBottom: "1px solid var(--border-hairline)",
                     fontFamily: "var(--font-display)",
-                    fontSize: "1.25rem",
+                    fontSize: "1.2rem",
                     color: active ? "var(--accent-primary)" : "var(--ink-900)",
                   }}
                 >
@@ -214,11 +248,11 @@ export const Header: React.FC = () => {
                       key={lIdx}
                       href={l.href}
                       onClick={() => setMobileOpen(false)}
-                      className="block py-3 pl-4"
+                      className="block py-2.5 pl-4"
                       style={{
                         borderBottom: "1px solid var(--border-hairline)",
                         fontFamily: "var(--font-display)",
-                        fontSize: "1.1rem",
+                        fontSize: "1.08rem",
                         color: active ? "var(--accent-primary)" : "var(--ink-900)",
                       }}
                     >
@@ -234,20 +268,11 @@ export const Header: React.FC = () => {
             href={SITE.mapDir}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 py-3"
+            className="flex items-center gap-2 pt-4 pb-1"
             style={{ color: "var(--accent-primary)", fontFamily: "var(--font-ui)", fontWeight: 600 }}
           >
             {t("Get Directions on Google Maps →", "Google ನಕ್ಷೆಯಲ್ಲಿ ದಾರಿ →")}
           </a>
-
-          <button
-            type="button"
-            className="lang-toggle"
-            onClick={toggleLang}
-            style={{ margin: ".75rem 0" }}
-          >
-            {isKn ? "English" : "ಕನ್ನಡ"}
-          </button>
         </nav>
       </div>
     </header>

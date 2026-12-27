@@ -20,6 +20,7 @@ const PAGES = [
   { href: "/hayagreeva", label: "Vidya Hayagreeva", kn: "ವಿದ್ಯಾ ಹಯಗ್ರೀವ" },
   { href: "/rampura", label: "The Village of Rampura", kn: "ರಾಂಪುರ ಗ್ರಾಮ" },
   { href: "/mantra", label: "Rama Mantra", kn: "ರಾಮ ಮಂತ್ರ" },
+  { href: "/nakshatra", label: "Nakshatra Map", kn: "ನಕ್ಷತ್ರ ನಕ್ಷೆ" },
   { href: "/sevas", label: "Sevas & Booking", kn: "ಸೇವೆ ಮತ್ತು ಬುಕಿಂಗ್" },
   { href: "/donate", label: "Donation - corpus fund", kn: "ದೇಣಿಗೆ - ಕಾರ್ಪಸ್ ಫಂಡ್" },
   { href: "/events", label: "Events", kn: "ಉತ್ಸವಗಳು" },

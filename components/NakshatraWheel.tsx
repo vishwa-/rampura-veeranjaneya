@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/lib/context/LanguageContext";
+import { NAKSHATRA_PILLARS } from "@/lib/nakshatra-pillars";
 
 const NAKSHATRAS: [string, string][] = [
   ["Ashwini", "ಅಶ್ವಿನಿ"], ["Bharani", "ಭರಣಿ"], ["Krittika", "ಕೃತ್ತಿಕಾ"], ["Rohini", "ರೋಹಿಣಿ"],
@@ -118,9 +119,14 @@ export const NakshatraWheel: React.FC = () => {
                 "ನಿಮ್ಮ ಜನ್ಮ ನಕ್ಷತ್ರದ ಸ್ತಂಭದ ಬಳಿ ಅರ್ಚಕರು ನಕ್ಷತ್ರ ದೋಷ ಪರಿಹಾರ ನಡೆಸುತ್ತಾರೆ."
               )}
             </p>
-            <Link href="/sevas#nakshatra" className="btn inv-btn-m">
-              {t("Nakshatra Dosha Parihara →", "ನಕ್ಷತ್ರ ದೋಷ ಪರಿಹಾರ →")}
-            </Link>
+            <div className="flex flex-wrap gap-2.5">
+              <Link href={`/nakshatra?star=${NAKSHATRA_PILLARS[selected].slug}`} className="btn inv-btn-m">
+                {t("Locate pillar on map →", "ನಕ್ಷೆಯಲ್ಲಿ ಸ್ತಂಭ ನೋಡಿ →")}
+              </Link>
+              <Link href="/sevas#nakshatra" className="btn btn-secondary">
+                {t("Nakshatra Dosha Parihara →", "ನಕ್ಷತ್ರ ದೋಷ ಪರಿಹಾರ →")}
+              </Link>
+            </div>
           </div>
         ) : (
           <p className="nw-d-empty">
