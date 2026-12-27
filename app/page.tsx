@@ -250,6 +250,54 @@ export default function HomePage() {
       {/* Poojas Carousel */}
       <PoojaCarousel />
 
+      {/* Nakshatra pillar finder */}
+      <section className="bg-surface border-b border-line" id="nakshatra-map">
+        <div className="wrap py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <ScrollReveal className="min-w-0">
+            <div className="eyebrow">{t("Nakshatra Map", "ನಕ್ಷತ್ರ ನಕ್ಷೆ")}</div>
+            <h2
+              className="display text-3xl sm:text-5xl mt-5"
+              dangerouslySetInnerHTML={{
+                __html: t(
+                  'Where does <em class="italic font-normal text-accent">your star</em> stand?',
+                  '<em class="italic font-normal text-accent">ನಿಮ್ಮ ನಕ್ಷತ್ರದ</em> ಸ್ತಂಭ ಎಲ್ಲಿದೆ?'
+                ),
+              }}
+            />
+            <p className="mt-6 text-muted leading-relaxed max-w-xl">
+              {t(
+                "Each of the 27 nakshatras has its own pillar in the temple. Choose your birth star and see where its pillar stands, on a map or in 3D.",
+                "27 ನಕ್ಷತ್ರಗಳಲ್ಲಿ ಪ್ರತಿಯೊಂದಕ್ಕೂ ದೇವಸ್ಥಾನದಲ್ಲಿ ತನ್ನದೇ ಆದ ಸ್ತಂಭವಿದೆ. ನಿಮ್ಮ ಜನ್ಮ ನಕ್ಷತ್ರವನ್ನು ಆರಿಸಿ, ಅದರ ಸ್ತಂಭ ಎಲ್ಲಿದೆ ಎಂದು ನಕ್ಷೆಯಲ್ಲಿ ಅಥವಾ 3Dಯಲ್ಲಿ ನೋಡಿ."
+              )}
+            </p>
+            <div className="flex gap-3 flex-wrap mt-8">
+              <Link href="/nakshatra" className="btn btn-primary btn-lg">
+                {t("Find your pillar", "ನಿಮ್ಮ ಸ್ತಂಭ ಹುಡುಕಿ")}
+              </Link>
+              <Link href="/nakshatra?view=3d" className="btn btn-secondary btn-lg">
+                {t("See it in 3D", "3Dಯಲ್ಲಿ ನೋಡಿ")}
+              </Link>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delay={100} className="min-w-0">
+            <Link
+              href="/nakshatra?view=3d"
+              className="block border border-line bg-bg transition-shadow hover:shadow-md"
+              style={{ borderRadius: "var(--radius-lg)", overflow: "hidden" }}
+            >
+              <img
+                src="/assets/nakshatra/temple-3d.svg"
+                alt={t("3D drawing of the temple with its nakshatra pillars", "ನಕ್ಷತ್ರ ಸ್ತಂಭಗಳಿರುವ ದೇವಸ್ಥಾನದ 3D ಚಿತ್ರ")}
+                width={691}
+                height={525}
+                className="w-full h-auto"
+                loading="lazy"
+              />
+            </Link>
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* Donation - Corpus Fund */}
       <DonationSection />
 
