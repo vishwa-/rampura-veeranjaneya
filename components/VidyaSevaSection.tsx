@@ -48,6 +48,11 @@ export const VidyaSevaSection: React.FC<VidyaSevaSectionProps> = ({ embedded = f
     summary: string;
   } | null>(null);
 
+  // Razorpay returned but the server could not verify the payment (yet).
+  // The webhook still records a captured payment, so we show a pending
+  // notice with the reference instead of a receipt.
+  const [pendingPayment, setPendingPayment] = useState<{ ref: string; paymentId: string } | null>(null);
+
   const totalPaise = calcVidyaSevaTotalPaise(items);
   const totalRupees = totalPaise / 100;
 
@@ -74,6 +79,7 @@ export const VidyaSevaSection: React.FC<VidyaSevaSectionProps> = ({ embedded = f
 
   const resetForm = () => {
     setReceipt(null);
+    setPendingPayment(null);
     setItems({ combo: 1, book: 0, pen: 0, pencil: 0 });
     setName("");
     setPhone("");
@@ -146,15 +152,9 @@ export const VidyaSevaSection: React.FC<VidyaSevaSectionProps> = ({ embedded = f
       }
 
       if (!data.has_gateway || !data.order_id) {
-        // Direct / Offline mode fallback
-        setReceipt({
-          ref: data.booking_ref,
-          amount: totalRupees,
-          donor: trimmedName,
-          paymentId: "Direct",
-          date: new Date().toLocaleDateString("en-IN"),
-          summary: data.summary || formatVidyaSevaSummary(items, isKn),
-        });
+        // No payment gateway: nothing was paid, so no receipt.
+        setStatusMsg(t("Online payment is not available right now, so nothing has been charged. Please try again later.", "ಆನ್‌ಲೈನ್ ಪಾವತಿ ಸದ್ಯಕ್ಕೆ ಲಭ್ಯವಿಲ್ಲ, ಆದ್ದರಿಂದ ಯಾವುದೇ ಹಣ ಕಡಿತಗೊಂಡಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."));
+        setIsError(true);
         setSubmitting(false);
         return;
       }
@@ -192,28 +192,26 @@ export const VidyaSevaSection: React.FC<VidyaSevaSectionProps> = ({ embedded = f
               }),
             });
 
-            const vData = await vRes.json();
-            setReceipt({
-              ref: data.booking_ref,
-              amount: totalRupees,
-              donor: trimmedName,
-              paymentId: response.razorpay_payment_id || "Verified",
-              date: vData.date || new Date().toLocaleDateString("en-IN"),
-              summary: vData.summary || data.summary || formatVidyaSevaSummary(items, isKn),
-            });
-            setSubmitting(false);
+            const vData = await vRes.json().catch(() => ({}));
+            if (vRes.ok && vData.verified) {
+              setReceipt({
+                ref: vData.booking_ref || data.booking_ref,
+                amount: typeof vData.amount_rupees === "number" ? vData.amount_rupees : totalRupees,
+                donor: vData.devotee_name || trimmedName,
+                paymentId: vData.payment_id || response.razorpay_payment_id,
+                date: vData.date || new Date().toLocaleDateString("en-IN"),
+                summary: vData.summary || data.summary || formatVidyaSevaSummary(items, isKn),
+              });
+              setStatusMsg("");
+              setIsError(false);
+            } else {
+              setPendingPayment({ ref: data.booking_ref, paymentId: response.razorpay_payment_id || "" });
+            }
           } catch {
-            // Even if client verification fails, webhook catches it
-            setReceipt({
-              ref: data.booking_ref,
-              amount: totalRupees,
-              donor: trimmedName,
-              paymentId: response.razorpay_payment_id || "Captured",
-              date: new Date().toLocaleDateString("en-IN"),
-              summary: data.summary || formatVidyaSevaSummary(items, isKn),
-            });
-            setSubmitting(false);
+            // Verification call failed; the webhook still records a captured payment.
+            setPendingPayment({ ref: data.booking_ref, paymentId: response.razorpay_payment_id || "" });
           }
+          setSubmitting(false);
         },
       });
 
@@ -335,6 +333,51 @@ export const VidyaSevaSection: React.FC<VidyaSevaSectionProps> = ({ embedded = f
                   className="px-5 py-2.5 text-xs uppercase tracking-wider font-semibold rounded-lg bg-[#7C1D24] text-white hover:bg-[#90242B] transition"
                 >
                   {t("Offer Another Seva", "ಮತ್ತೊಂದು ಸೇವೆ ಸಲ್ಲಿಸಿ")}
+                </button>
+              </div>
+            </div>
+          ) : pendingPayment ? (
+            /* Payment not verified: no receipt, just the reference */
+            <div className="text-center py-6">
+              <div className="w-16 h-16 rounded-full bg-[rgba(229,169,60,0.12)] border border-[#E5A93C]/50 mx-auto flex items-center justify-center text-[#E5A93C] text-2xl mb-4">
+                !
+              </div>
+              <span className="text-xs tracking-widest uppercase font-semibold text-[var(--brass-300)]">
+                {t("Payment Confirmation Pending", "ಪಾವತಿ ದೃಢೀಕರಣ ಬಾಕಿ ಇದೆ")}
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-display font-medium text-white mt-1">
+                {t("Please do not pay again", "ದಯವಿಟ್ಟು ಮತ್ತೆ ಪಾವತಿಸಬೇಡಿ")}
+              </h3>
+              <p className="text-gray-300 text-sm mt-2 max-w-md mx-auto">
+                {t(
+                  "We could not confirm your payment yet. If the amount was debited, it will be recorded against your offering automatically. Please keep the reference below and contact the temple office for your receipt.",
+                  "ನಿಮ್ಮ ಪಾವತಿಯನ್ನು ಇನ್ನೂ ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ನಿಮ್ಮ ಖಾತೆಯಿಂದ ಹಣ ಕಡಿತಗೊಂಡಿದ್ದರೆ, ಅದು ನಿಮ್ಮ ಸೇವೆಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ದಾಖಲಾಗುತ್ತದೆ. ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಉಲ್ಲೇಖ ಸಂಖ್ಯೆಯನ್ನು ಇಟ್ಟುಕೊಂಡು, ರಸೀದಿಗಾಗಿ ದೇವಸ್ಥಾನದ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
+                )}
+              </p>
+
+              <div
+                className="mt-6 max-w-md mx-auto rounded-xl p-5 border border-[rgba(255,255,255,0.1)] text-left space-y-3"
+                style={{ background: "rgba(255,255,255,0.03)" }}
+              >
+                <div className="flex justify-between items-center border-b border-[rgba(255,255,255,0.08)] pb-2.5">
+                  <span className="text-xs text-gray-400">{t("Reference No", "ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ")}</span>
+                  <span className="font-mono text-sm font-semibold text-[var(--brass-300)]">{pendingPayment.ref}</span>
+                </div>
+                {pendingPayment.paymentId && (
+                  <div className="flex justify-between items-center">
+                    <span className="text-xs text-gray-400">{t("Payment ID", "ಪಾವತಿ ಸಂಖ್ಯೆ")}</span>
+                    <span className="font-mono text-xs text-gray-300">{pendingPayment.paymentId}</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-8 flex justify-center">
+                <button
+                  type="button"
+                  onClick={resetForm}
+                  className="px-5 py-2.5 text-xs uppercase tracking-wider font-semibold rounded-lg border border-[rgba(255,255,255,0.2)] text-gray-200 hover:bg-[rgba(255,255,255,0.05)] transition"
+                >
+                  {t("Back to Vidhya Seva", "ವಿದ್ಯಾ ಸೇವೆಗೆ ಹಿಂತಿರುಗಿ")}
                 </button>
               </div>
             </div>

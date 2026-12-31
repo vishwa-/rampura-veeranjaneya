@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { timingSafeEqualHex, hmacSha256Hex, createAdminToken } from "@/lib/util";
+import { timingSafeEqualHex, hmacSha256Hex, createAdminToken, getAdminPassword } from "@/lib/util";
 
 export const dynamic = "force-dynamic";
 
@@ -8,11 +8,15 @@ export async function POST(request: Request) {
     const body = await request.json().catch(() => null);
     const password = typeof body?.password === "string" ? body.password : "";
 
-    // Master password from env, with fallbacks if env is missing
-    const masterPassword =
-      process.env.ADMIN_PASSWORD ||
-      process.env.CRON_SECRET ||
-      "rampura@2026";
+    // Fail closed: no ADMIN_PASSWORD means no password login.
+    const masterPassword = getAdminPassword();
+    if (!masterPassword) {
+      console.error("[Admin Login Error] ADMIN_PASSWORD is not configured in environment variables.");
+      return NextResponse.json(
+        { error: "admin_not_configured", message: "Admin password is not configured on the server (ADMIN_PASSWORD)." },
+        { status: 503 }
+      );
+    }
 
     // Timing-safe verification
     const hashProvided = hmacSha256Hex("rampura-salt", password.trim());
