@@ -268,22 +268,24 @@ export const PillarMap: React.FC<Props> = ({ selected, view, rotation, pitch: pi
   );
 
   let pin: React.ReactNode = null;
-  if (selected && flat && small) {
-    // On a phone a name tag would hide the neighbours; the list and card carry the name.
-    const q = pr(selected.x, selected.y);
-    pin = <circle cx={q[0].toFixed(1)} cy={q[1].toFixed(1)} r={19} fill="none" stroke={ACCENT} strokeWidth={3} opacity={0.55} />;
-  } else if (selected) {
+  if (selected) {
     const top = pr(selected.x, selected.y, flat ? 0 : PILLAR_H);
     const text = `${selected.n} · ${isKn ? selected.kn : selected.en}`;
-    const w = Math.min(W - 8, text.length * (isKn ? 9.5 : 8.3) + 24);
+    const fontSize = small ? 12 : 14;
+    const pillH = small ? 23 : 27;
+    const charW = small ? (isKn ? 8.2 : 7.2) : (isKn ? 9.5 : 8.3);
+    const w = Math.min(W - 8, text.length * charW + (small ? 18 : 24));
     const x = Math.min(W - w / 2 - 4, Math.max(w / 2 + 4, top[0]));
-    const gap = flat ? 20 : 12;
-    const y = Math.max(28, top[1] - gap);
+    const gap = flat ? (small ? 16 : 20) : 12;
+    const y = Math.max(pillH + 2, top[1] - gap);
     pin = (
       <g>
-        <path d={`M${(top[0] - 6).toFixed(1)} ${(y - 1).toFixed(1)}h12l-6 9z`} fill={MAROON} />
-        <rect x={(x - w / 2).toFixed(1)} y={(y - 27).toFixed(1)} width={w.toFixed(1)} height={27} rx={8} fill={MAROON} />
-        <text x={x.toFixed(1)} y={(y - 9).toFixed(1)} textAnchor="middle" fontSize={14} fontWeight={700} fill="#fff">{text}</text>
+        {flat && small && (
+          <circle cx={top[0].toFixed(1)} cy={top[1].toFixed(1)} r={17} fill="none" stroke={ACCENT} strokeWidth={2.5} opacity={0.55} />
+        )}
+        <path d={`M${(top[0] - 5).toFixed(1)} ${(y - 1).toFixed(1)}h10l-5 8z`} fill={MAROON} />
+        <rect x={(x - w / 2).toFixed(1)} y={(y - pillH).toFixed(1)} width={w.toFixed(1)} height={pillH} rx={small ? 6 : 8} fill={MAROON} />
+        <text x={x.toFixed(1)} y={(y - (small ? 7 : 9)).toFixed(1)} textAnchor="middle" fontSize={fontSize} fontWeight={700} fill="#fff">{text}</text>
       </g>
     );
   }
